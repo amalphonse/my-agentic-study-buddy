@@ -1,0 +1,364 @@
+RAG WITH HYBRID SEARCH AND RE-RANKING
+Lecture Notes
+
+======================================================================
+1. RECAP: WHAT RAG IS AND WHERE IT FAILS
+======================================================================
+
+Retrieval Augmented Generation (RAG) answers a question in two stages:
+  1. Retrieve: find the passages most relevant to the question.
+  2. Generate: give those passages plus the question to an LLM, which
+     writes an answer grounded in them.
+
+The basic ("naive") RAG pipeline:
+  documents -> chunk -> embed -> store in a vector database
+  question  -> embed -> similarity search (top-k) -> prompt LLM -> answer
+
+The quality of a RAG system is capped by the quality of retrieval. If the
+right passage is not in the top-k results, the LLM cannot use it, no matter
+how good the model is. Most RAG problems are retrieval problems.
+
+Common retrieval failures in naive RAG:
+  - Exact terms are missed. Dense embeddings capture meaning but blur exact
+    tokens such as error codes ("ERR_502"), product names, acronyms, IDs,
+    function names (e.g. "range()"), and rare jargon.
+  - Similar-but-wrong passages rank high. Embeddings retrieve passages that
+    are about the same topic but do not answer the question.
+  - Out-of-domain vocabulary. An embedding model trained on general web text
+    may represent course-specific terms poorly.
+  - Ranking is shallow. A bi-encoder scores the query and the passage
+    separately, so it cannot compare them word by word.
+
+Hybrid search fixes the first and third problems. Re-ranking fixes the
+second and fourth.
+
+======================================================================
+2. TWO KINDS OF SEARCH: SPARSE (LEXICAL) AND DENSE (SEMANTIC)
+======================================================================
+
+2.1 Sparse / lexical search (keyword search)
+
+A document is represented as a sparse vector: one dimension per vocabulary
+word, and most entries are zero. Search matches the words in the query to
+the words in the document.
+
+TF-IDF
+  - Term Frequency (TF): how often a term appears in a document.
+  - Inverse Document Frequency (IDF): how rare the term is across all
+    documents. IDF(t) = log(N / df(t)), where N is the number of documents
+    and df(t) is the number of documents containing term t.
+  - Rare words that appear often in a document get high weight.
+
+BM25 (Best Match 25), the standard lexical ranking function
+  score(D, Q) = sum over terms q in Q of
+                IDF(q) * ( f(q,D) * (k1 + 1) ) /
+                         ( f(q,D) + k1 * (1 - b + b * |D| / avgdl) )
+
+  where
+    f(q,D)  = how many times term q appears in document D
+    |D|     = length of document D (in words)
+    avgdl   = average document length in the collection
+    k1      = term-frequency saturation, usually 1.2 to 2.0
+    b       = length normalization, usually 0.75
+
+  Two improvements over TF-IDF:
+    - Saturation: the 10th occurrence of a word adds much less than the 1st.
+    - Length normalization: long documents do not win just by being long.
+
+Strengths of sparse search:
+  - Excellent for exact matches: names, codes, numbers, rare terms.
+  - No training needed; fast; explainable (you can see which words matched).
+  - Works well on domain-specific vocabulary the embedding model never saw.
+
+Weaknesses:
+  - Vocabulary mismatch: "car" does not match "automobile".
+  - No understanding of meaning, paraphrase, or word order.
+
+Learned sparse models (e.g. SPLADE) use a neural network to produce sparse
+vectors. They add related terms the document did not literally contain
+("car" also activates "vehicle"), which reduces vocabulary mismatch while
+keeping the efficiency of an inverted index.
+
+2.2 Dense / semantic search (vector search)
+
+A neural embedding model (bi-encoder) turns text into a dense vector of a
+few hundred to a few thousand numbers, e.g. all-MiniLM-L6-v2 (384 dims) or
+OpenAI text-embedding-3-small (1536 dims). Texts with similar meaning have
+nearby vectors.
+
+Similarity metrics:
+  - Cosine similarity: angle between vectors; ignores length. Most common.
+  - Dot product: angle and length. Equal to cosine if vectors are normalized.
+  - Euclidean distance: straight-line distance.
+
+Approximate Nearest Neighbor (ANN) indexes such as HNSW make search fast
+over millions of vectors by trading a little accuracy for speed.
+
+Strengths of dense search:
+  - Understands paraphrase and synonyms ("how do I repeat code" finds a
+    passage about "loops").
+  - Handles natural-language questions well.
+
+Weaknesses:
+  - Weak at exact tokens, rare words, numbers, and identifiers.
+  - Quality depends on how well the embedding model matches your domain.
+  - Harder to explain why a passage was retrieved.
+
+2.3 Summary
+
+  Query type                               Better with
+  ---------------------------------------  -------------
+  "What does ERR_502 mean?"                Sparse (BM25)
+  "Explain the range() function"           Sparse (BM25)
+  "How do I make code repeat?"             Dense
+  "Why would my program be slow?"          Dense
+  Mixed real-world questions               Hybrid
+
+======================================================================
+3. HYBRID SEARCH
+======================================================================
+
+Hybrid search runs sparse and dense retrieval and combines the results, so
+you get exact-match precision and semantic recall together. In published
+benchmarks and in practice, hybrid search usually beats either method alone.
+
+3.1 Fusion method 1: Reciprocal Rank Fusion (RRF)
+
+RRF combines result lists using only rank positions, not raw scores:
+
+  RRF_score(d) = sum over each result list r of  1 / (k + rank_r(d))
+
+  - rank_r(d) is the position of document d in list r (1 = top).
+  - k is a constant, commonly 60. It reduces the dominance of the very top
+    ranks, so a document ranked well in both lists beats one ranked first in
+    only one list.
+  - If d does not appear in a list, that list contributes 0.
+
+Worked example (k = 60):
+  BM25 results:  A (rank 1), B (rank 2), C (rank 3)
+  Dense results: C (rank 1), A (rank 2), D (rank 3)
+
+  A = 1/61 + 1/62 = 0.01639 + 0.01613 = 0.03252
+  C = 1/63 + 1/61 = 0.01587 + 0.01639 = 0.03226
+  B = 1/62        = 0.01613
+  D = 1/63        = 0.01587
+
+  Fused ranking: A, C, B, D
+
+Why RRF is popular:
+  - BM25 scores (unbounded, e.g. 0 to 25) and cosine scores (-1 to 1) are on
+    different scales. RRF avoids normalizing them.
+  - No tuning required; robust across datasets.
+  - Weighted RRF multiplies each list's contribution by a weight.
+
+3.2 Fusion method 2: Weighted score combination (convex combination)
+
+  hybrid_score = alpha * dense_score + (1 - alpha) * sparse_score
+
+  - alpha = 1.0 is pure dense; alpha = 0.0 is pure sparse.
+  - Scores must be normalized first (e.g. min-max scaling to 0..1), or one
+    method dominates.
+  - Typical starting point: alpha between 0.5 and 0.75, then tune on an
+    evaluation set.
+  - Lower alpha (more keyword weight) for technical content with many exact
+    identifiers; higher alpha for conversational questions.
+
+3.3 Implementation options
+
+Pinecone (sparse-dense vectors)
+  - Each record stores a dense vector and a sparse vector (indices and
+    values). The index must use the dotproduct metric for sparse-dense
+    queries.
+  - Sparse vectors come from BM25 (e.g. pinecone-text's BM25Encoder, fitted
+    on your corpus) or a learned model such as SPLADE.
+  - At query time, scale the dense vector by alpha and the sparse values by
+    (1 - alpha), then query once. Pinecone also offers separate sparse
+    indexes that you can query alongside a dense index and fuse yourself.
+  - Important: an index's metric cannot be changed after creation. A cosine
+    index must be recreated as dotproduct to store sparse-dense vectors.
+
+LangChain
+  - BM25Retriever: in-memory keyword retriever built from your chunks.
+  - EnsembleRetriever: combines several retrievers with weighted RRF, e.g.
+      EnsembleRetriever(retrievers=[bm25, vector_retriever],
+                        weights=[0.4, 0.6])
+  - PineconeHybridSearchRetriever: uses Pinecone sparse-dense vectors.
+
+Other databases with built-in hybrid search: Weaviate, Qdrant, Elasticsearch
+and OpenSearch (BM25 plus kNN), Milvus, pgvector combined with Postgres
+full-text search.
+
+3.4 Practical tips
+  - Retrieve more candidates than you need from each method (e.g. 20 to 50
+    each), fuse, then pass the top results to re-ranking.
+  - BM25 needs the same text preprocessing at index and query time
+    (lowercasing, tokenization, optional stemming and stop-word removal).
+  - A BM25 encoder fitted on your corpus must be refitted (or updated) when
+    the corpus changes a lot, because IDF values depend on the whole corpus.
+  - Metadata filters (subject, date, source) should apply to both searches.
+
+======================================================================
+4. RE-RANKING
+======================================================================
+
+4.1 The two-stage retrieval pattern
+
+  Stage 1 - Recall (fast, broad): hybrid search returns many candidates,
+            e.g. the top 50. Goal: make sure the right passage is somewhere
+            in the list.
+  Stage 2 - Precision (slow, accurate): a re-ranker scores every candidate
+            against the query and reorders them. Keep the top 3 to 5 for the
+            LLM.
+
+Why not use the accurate model for everything? It is too slow to run
+against every chunk in the database. Running it on 50 candidates is cheap.
+
+4.2 Bi-encoders vs cross-encoders
+
+  Bi-encoder (used for retrieval)
+    - Encodes query and passage separately into vectors, then compares them.
+    - Passage vectors are precomputed once, so search is very fast.
+    - The query and passage never "see" each other, so fine details are lost.
+
+  Cross-encoder (used for re-ranking)
+    - Feeds the query and passage together into one transformer:
+        [CLS] query [SEP] passage [SEP]  ->  relevance score
+    - Attention runs across both texts, so it can tell whether the passage
+      actually answers the question, handle negation, and weigh specific
+      words.
+    - Much more accurate, but nothing can be precomputed; one model call per
+      (query, passage) pair.
+
+4.3 Types of re-rankers
+  - Cross-encoder models: e.g. cross-encoder/ms-marco-MiniLM-L-6-v2 (small,
+    fast, runs locally), BAAI bge-reranker family (open source, multilingual
+    options).
+  - Hosted re-ranking APIs: e.g. Cohere Rerank, Voyage rerankers, Jina
+    rerankers, and Pinecone's hosted reranking models. Send the query and a
+    list of documents; get back relevance scores.
+  - Late-interaction models (ColBERT): store one vector per token and score
+    with "MaxSim" (each query token's best match among the passage tokens,
+    summed). Middle ground between bi-encoder speed and cross-encoder
+    accuracy.
+  - LLM re-rankers: ask an LLM to score or sort candidates (pointwise,
+    pairwise, or listwise). Flexible and strong but slower and more
+    expensive; useful when relevance needs reasoning.
+
+4.4 Re-ranking in LangChain (conceptual)
+  - ContextualCompressionRetriever wraps a base retriever (e.g. the hybrid
+    EnsembleRetriever) with a compressor.
+  - CrossEncoderReranker (with a HuggingFace cross-encoder) or CohereRerank
+    acts as the compressor and keeps the top_n results.
+
+  Pipeline:
+    question
+      -> BM25 top 20  +  dense top 20
+      -> RRF fusion (about 30 unique candidates)
+      -> cross-encoder re-rank
+      -> top 4 passages
+      -> LLM prompt with citations
+
+4.5 Re-ranking tips
+  - Re-rankers have input length limits; very long chunks get truncated.
+  - Use the re-ranker score as a relevance threshold: if even the best
+    passage scores low, answer "not in your notes" instead of guessing. This
+    reduces hallucination.
+  - Measure the added latency. Re-ranking 50 passages with a small local
+    cross-encoder takes tens to hundreds of milliseconds on CPU; an API adds
+    network time.
+  - Diversity: Maximal Marginal Relevance (MMR) can be applied to avoid
+    sending five near-duplicate chunks.
+
+======================================================================
+5. OTHER RETRIEVAL IMPROVEMENTS THAT PAIR WELL WITH HYBRID + RE-RANK
+======================================================================
+
+Query-side techniques
+  - Query rewriting / condensing: turn a follow-up ("what about floats?")
+    into a standalone question using the chat history.
+  - Multi-query: generate several phrasings of the question, retrieve for
+    each, and fuse the results with RRF.
+  - HyDE (Hypothetical Document Embeddings): have the LLM write a fake
+    answer, embed it, and search with that embedding.
+  - Query routing: send the question to the right index or subject filter.
+
+Index-side techniques
+  - Chunking strategy: size and overlap matter. Respect structure (headings,
+    paragraphs, code blocks).
+  - Parent-child (small-to-big) retrieval: search small chunks for
+    precision, then return the larger parent section for context.
+  - Contextual chunk headers: prepend the document title and section to each
+    chunk before embedding, so chunks are not ambiguous out of context.
+  - Metadata: subject, source, page, date, enabling filters.
+
+Generation-side techniques
+  - Ask the model to cite passage numbers.
+  - Instruct the model to refuse when the context does not contain the
+    answer.
+  - Order matters: put the most relevant passages first or last; models can
+    neglect the middle of long contexts ("lost in the middle").
+
+======================================================================
+6. EVALUATING RETRIEVAL
+======================================================================
+
+Retrieval metrics (need questions with known relevant passages):
+  - Hit rate / Recall@k: fraction of questions where a relevant passage is
+    in the top k.
+  - MRR (Mean Reciprocal Rank): average of 1 / rank of the first relevant
+    result. Rewards putting the right passage near the top.
+  - nDCG@k (normalized Discounted Cumulative Gain): handles graded relevance
+    and rewards good ordering.
+  - Precision@k: fraction of the top k that are relevant.
+
+Generation metrics:
+  - Faithfulness / groundedness: is every claim supported by the passages?
+  - Answer relevance: does the answer address the question?
+  - Context precision and context recall (as in the RAGAS framework).
+  - Correct refusal rate: on unanswerable questions, does it say so?
+
+How to run a fair comparison:
+  1. Build a test set of 20 to 100 questions with expected answers or
+     relevant passages, including some unanswerable ones.
+  2. Measure the baseline (dense only).
+  3. Change one thing at a time: add BM25 (hybrid), then add re-ranking,
+     then tune alpha or k.
+  4. Track quality and latency and cost together.
+
+Typical pattern of results: hybrid improves recall@k (especially on exact
+term queries); re-ranking improves precision at the top (MRR, nDCG) and
+reduces irrelevant context sent to the LLM.
+
+======================================================================
+7. KEY TAKEAWAYS
+======================================================================
+
+  - Retrieval quality limits RAG quality.
+  - Sparse (BM25) search is best for exact terms; dense search is best for
+    meaning. Hybrid search combines both.
+  - RRF fuses ranked lists without score normalization: 1 / (k + rank),
+    with k usually 60.
+  - Weighted fusion uses alpha * dense + (1 - alpha) * sparse on normalized
+    scores.
+  - Re-ranking is a second stage: retrieve broadly, then score candidates
+    with a cross-encoder and keep the best few.
+  - Cross-encoders read query and passage together, so they are more
+    accurate but slower than bi-encoders.
+  - Use a re-ranker score threshold to decide when to say "I don't know."
+  - Always evaluate each change against a baseline.
+
+======================================================================
+8. REVIEW QUESTIONS
+======================================================================
+
+  1. Why can dense embeddings miss a query like "What does ERR_502 mean"?
+  2. What do the k1 and b parameters in BM25 control?
+  3. Compute the RRF score of a document ranked 1st in one list and 4th in
+     another, with k = 60.
+  4. Why does RRF not require score normalization?
+  5. In weighted hybrid search, what does alpha = 0 mean?
+  6. Which Pinecone metric is required for sparse-dense vectors?
+  7. What is the difference between a bi-encoder and a cross-encoder?
+  8. Why is re-ranking applied only to a small candidate set?
+  9. How can a re-ranker score help reduce hallucination?
+ 10. What does MRR measure, and how is it different from recall@k?

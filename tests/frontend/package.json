@@ -1,0 +1,6 @@
+{
+  "name": "study-buddy-frontend-tests",
+  "private": true,
+  "scripts": { "test": "node guide_dom.test.js" },
+  "devDependencies": { "jsdom": "^26.0.0" }
+}

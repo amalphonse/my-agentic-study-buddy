@@ -1,0 +1,302 @@
+{
+  "settings": {
+    "notes_dir": "./data",
+    "index_name": "smart-study-buddy-notes",
+    "embeddings": "hf",
+    "llm_model": "gpt-4o-mini",
+    "cloud": "aws",
+    "region": "us-east-1",
+    "k": 3,
+    "chunk_size": 1000,
+    "chunk_overlap": 200
+  },
+  "summary": {
+    "questions": 20,
+    "retrieval_hit_rate": 0.938,
+    "answer_hit_rate": 0.875,
+    "refusal_rate": 1.0,
+    "avg_seconds": 1.78
+  },
+  "results": [
+    {
+      "question": "What does RRF stand for and what is the formula for the RRF score?",
+      "answerable": true,
+      "answer": "RRF stands for Reciprocal Rank Fusion. The formula for the RRF score is:\n\nRRF_score(d) = sum over each result list r of  1 / (k + rank_r(d))\n\nwhere rank_r(d) is the position of document d in list r (1 = top) and k is a constant, commonly 60.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 4.43
+    },
+    {
+      "question": "What value of k is commonly used in Reciprocal Rank Fusion?",
+      "answerable": true,
+      "answer": "The value of k that is commonly used in Reciprocal Rank Fusion is 60.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 2.24
+    },
+    {
+      "question": "Why can dense embeddings miss an exact-term query like an error code?",
+      "answerable": true,
+      "answer": "Dense embeddings can miss an exact-term query like an error code because they capture meaning but blur exact tokens such as error codes (\"ERR_502\"), product names, acronyms, IDs, function names, and rare jargon.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.78
+    },
+    {
+      "question": "What is the difference between a bi-encoder and a cross-encoder?",
+      "answerable": true,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "NLP Transformers CheatSheet.pdf, p.32",
+        "NLP Transformers CheatSheet.pdf, p.3",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": false,
+      "answer_hit": false,
+      "refused": null,
+      "seconds": 1.92
+    },
+    {
+      "question": "Which Pinecone distance metric is required for sparse-dense vectors?",
+      "answerable": true,
+      "answer": "The Pinecone distance metric required for sparse-dense vectors is the dotproduct metric.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.25
+    },
+    {
+      "question": "What does MRR measure in retrieval evaluation?",
+      "answerable": true,
+      "answer": "MRR (Mean Reciprocal Rank) measures the average of 1 / rank of the first relevant result, rewarding the placement of the right passage near the top.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.19
+    },
+    {
+      "question": "What is the difference between a workflow and an agent?",
+      "answerable": true,
+      "answer": "A workflow is defined as a process where the developer defines the steps and their order in code, with LLMs performing individual steps. It is predictable and easy to debug. In contrast, an agent is an LLM that decides which steps to take, which tools to call, and when it is done, operating in a loop. Agents are more flexible but less predictable than workflows.",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.71
+    },
+    {
+      "question": "What is the orchestrator-workers pattern and how is it different from parallelization?",
+      "answerable": true,
+      "answer": "The orchestrator-workers pattern involves a central orchestrator LLM that breaks a task into subtasks at run time, delegates them to worker LLMs, and combines their results. This approach is different from parallelization because the subtasks are not fixed in advance; instead, the orchestrator decides them based on the input. For example, if the task is to \"compare these three chapters,\" the orchestrator creates one summarization subtask per chapter and then writes the comparison. This pattern is used when you cannot predict the subtasks ahead of time.",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 2.25
+    },
+    {
+      "question": "What is the supervisor multi-agent architecture and what are its drawbacks?",
+      "answerable": true,
+      "answer": "The supervisor multi-agent architecture involves one supervisor agent that receives requests, decides which worker agent to call next, passes tasks to the worker, receives results, and determines the next steps. In this architecture, workers typically do not communicate with each other; all communication is routed through the supervisor.\n\nThe drawbacks of this architecture include:\n- The supervisor acts as a bottleneck and a single point of failure.\n- Each hop in the process adds an LLM call, which can increase latency and reduce efficiency.",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 2.09
+    },
+    {
+      "question": "What is the lethal trifecta for agents?",
+      "answerable": true,
+      "answer": "The \"lethal trifecta\" for agents consists of (1) access to private data, (2) exposure to untrusted content, and (3) the ability to communicate externally. An agent with all three of these characteristics is at high risk of data exfiltration. To reduce the risk, it is advised to remove at least one of the three where possible.",
+      "sources": [
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.53
+    },
+    {
+      "question": "What are the three types of long-term memory for agents?",
+      "answerable": true,
+      "answer": "The three types of long-term memory for agents are:\n\n1. Semantic memory: facts (e.g. \"the student is taking Calculus I\").\n2. Episodic memory: past interactions and outcomes (e.g. \"last session the student struggled with derivatives\").\n3. Procedural memory: learned instructions or skills (e.g. preferred answer format).",
+      "sources": [
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.95
+    },
+    {
+      "question": "What is ReAct?",
+      "answerable": true,
+      "answer": "ReAct (Reason + Act) is a model that alternates between reasoning about what to do and taking an action, using each observation to decide the next step. It is flexible and is the default for most tool-using agents.",
+      "sources": [
+        "agentic_system_design.txt",
+        "Python for GenAI - Live Class Slides.pdf, p.80",
+        "Introduction_to_APIs.pdf, p.1"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.64
+    },
+    {
+      "question": "How do the query, key and value work in the attention mechanism?",
+      "answerable": true,
+      "answer": "The query, key, and value work in the attention mechanism as follows:\n\n- The query (Q) is used to determine which elements of the input sequence are most relevant in a specific context.\n- The key (K) is associated with each element of the sequence and is compared against the query to compute similarity scores.\n- The attention score is obtained by multiplying the query and key matrices, normalized by the square root of the embedding vector length. This score indicates how much focus should be placed on each element of the sequence.\n- The softmax function is then applied to the resulting matrix to compute weights for each word based on their relevance to the query.\n- Finally, the weighted average of the value vectors (V) is computed using these weights, resulting in a context representation that emphasizes the most important elements according to the query.",
+      "sources": [
+        "NLP Transformers CheatSheet.pdf, p.7",
+        "NLP Transformers CheatSheet.pdf, p.6",
+        "NLP Transformers CheatSheet.pdf, p.23"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 3.85
+    },
+    {
+      "question": "Why do Transformers use positional encoding?",
+      "answerable": true,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "NLP Transformers CheatSheet.pdf, p.5",
+        "NLP Transformers CheatSheet.pdf, p.3",
+        "NLP Transformers CheatSheet.pdf, p.9"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": false,
+      "refused": null,
+      "seconds": 1.78
+    },
+    {
+      "question": "What are the four components of a latent diffusion model?",
+      "answerable": true,
+      "answer": "The four components of a latent diffusion model are:\n1. A text encoder for creating text embeddings\n2. A text-conditioned U-Net for generating images in the latent space\n3. A variational autoencoder for converting the latent image into a full image\n4. A scheduler for controlling the iterative generation process",
+      "sources": [
+        "Hands_on_with_Generative_AI - Live class .pptx.pdf, p.44",
+        "Hands_on_with_Generative_AI - Live class .pptx.pdf, p.58",
+        "Hands_on_with_Generative_AI - Live class .pptx.pdf, p.51"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.27
+    },
+    {
+      "question": "Who created Python and in what year was it released?",
+      "answerable": true,
+      "answer": "Python was created by Guido Van Rossum and released in 1991.",
+      "sources": [
+        "Python for GenAI - Live Class Slides.pdf, p.12",
+        "Python for GenAI - Live Class Slides.pdf, p.11",
+        "Hands_on_with_Generative_AI - Live class .pptx.pdf, p.5"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 0.88
+    },
+    {
+      "question": "What is the capital of France?",
+      "answerable": false,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "Hands_on_with_Generative_AI - Live class .pptx.pdf, p.53",
+        "Hands_on_with_Generative_AI - Live class .pptx.pdf, p.56",
+        "Hands_on_with_Generative_AI - Live class .pptx.pdf, p.28"
+      ],
+      "retrieval_hit": null,
+      "answer_hit": null,
+      "refused": true,
+      "seconds": 0.88
+    },
+    {
+      "question": "What is the derivative of x squared?",
+      "answerable": false,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "Python for GenAI - Live Class Slides.pdf, p.70",
+        "Python for GenAI - Live Class Slides.pdf, p.69",
+        "Python for GenAI - Live Class Slides.pdf, p.17"
+      ],
+      "retrieval_hit": null,
+      "answer_hit": null,
+      "refused": true,
+      "seconds": 1.06
+    },
+    {
+      "question": "What is the boiling point of water at sea level?",
+      "answerable": false,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "Hands_on_with_Generative_AI - Live class .pptx.pdf, p.56",
+        "Hands_on_with_Generative_AI - Live class .pptx.pdf, p.53",
+        "Hands_on_with_Generative_AI - Live class .pptx.pdf, p.69"
+      ],
+      "retrieval_hit": null,
+      "answer_hit": null,
+      "refused": true,
+      "seconds": 0.92
+    },
+    {
+      "question": "How do I configure Kubernetes autoscaling for a deployment?",
+      "answerable": false,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "Python for GenAI - Live Class Slides.pdf, p.5",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": null,
+      "answer_hit": null,
+      "refused": true,
+      "seconds": 0.9
+    }
+  ]
+}

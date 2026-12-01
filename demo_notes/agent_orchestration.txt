@@ -1,0 +1,320 @@
+AGENT ORCHESTRATION
+Lecture Notes
+
+======================================================================
+1. FROM WORKFLOWS TO AGENTS
+======================================================================
+
+An LLM application can be placed on a spectrum of autonomy:
+
+  Single LLM call -> Workflow -> Single agent -> Multi-agent system
+
+  Workflow: the developer defines the steps and their order in code. LLMs
+            perform individual steps. Predictable and easy to debug.
+  Agent:    the LLM decides which steps to take, which tools to call, and
+            when it is done, in a loop. Flexible, but less predictable.
+
+Definition of an agent (working definition):
+  An LLM that runs in a loop, choosing actions (tool calls) based on
+  observations from its environment, until it reaches a goal or a stop
+  condition.
+
+The basic agent loop:
+  1. Receive the goal and current context.
+  2. LLM decides: answer now, or call a tool (with arguments).
+  3. Run the tool; append the result (observation) to the context.
+  4. Repeat until the LLM gives a final answer or a limit is hit
+     (maximum steps, time, or cost).
+
+Orchestration is how you coordinate LLM calls, tools, and agents: who does
+what, in which order, with what information, and who decides.
+
+Guiding principle: use the simplest pattern that works. Add autonomy and
+more agents only when they measurably improve results, because each step
+adds cost, latency, and new ways to fail.
+
+======================================================================
+2. WORKFLOW PATTERNS (DEVELOPER-CONTROLLED)
+======================================================================
+
+These patterns are widely described in industry guidance on building
+effective agents. The control flow is in code; the LLM fills in steps.
+
+2.1 Prompt chaining (sequential pipeline)
+  - A task is split into fixed steps; each LLM call uses the output of the
+    previous one.
+  - Optional "gates" in code check intermediate output before continuing.
+  - Example: outline -> check outline meets requirements -> write draft ->
+    translate.
+  - Use when: the task decomposes cleanly into fixed subtasks. Trades
+    latency for accuracy, since each call has an easier job.
+
+2.2 Routing
+  - A classifier (an LLM or a simple model) labels the input and sends it to
+    a specialized handler, prompt, or model.
+  - Example: a study assistant routes "quiz me on loops" to a quiz
+    generator, and "what is a loop?" to Q&A.
+  - Also used to route easy questions to a small cheap model and hard
+    questions to a larger model.
+  - Use when: inputs fall into distinct categories handled better
+    separately.
+
+2.3 Parallelization
+  Two variants:
+  - Sectioning: split a task into independent subtasks and run them at the
+    same time (e.g. one call answers, another checks for policy violations).
+  - Voting: run the same task several times and combine results (majority
+    vote, or flag if any run finds a problem).
+  - Use when: subtasks are independent (for speed), or you want multiple
+    attempts for higher confidence.
+
+2.4 Orchestrator-workers
+  - A central orchestrator LLM breaks the task into subtasks at run time,
+    delegates them to worker LLMs, and combines their results.
+  - Different from parallelization: the subtasks are not fixed in advance;
+    the orchestrator decides them based on the input.
+  - Example: "Compare these three chapters" -> orchestrator creates one
+    summarization subtask per chapter, then writes the comparison.
+  - Use when: you cannot predict the subtasks ahead of time.
+
+2.5 Evaluator-optimizer (generator-critic loop)
+  - One LLM generates a response; another evaluates it against criteria and
+    gives feedback; the generator revises. Loop until the evaluator accepts
+    or a maximum number of rounds is reached.
+  - Example: generate quiz questions -> evaluator checks each is answerable
+    from the notes and unambiguous -> revise.
+  - Use when: there are clear evaluation criteria and iteration measurably
+    improves the result.
+
+======================================================================
+3. MULTI-AGENT ARCHITECTURES
+======================================================================
+
+When one agent with many tools becomes confused (too many tools, too much
+context, too many responsibilities), work can be split across several
+agents, each with a focused role, prompt, and tool set.
+
+3.1 Supervisor (central orchestrator / hub-and-spoke)
+  - One supervisor agent receives the request, decides which worker agent
+    to call next, passes it a task, receives the result, and decides what to
+    do next.
+  - Workers usually do not talk to each other; all communication goes
+    through the supervisor.
+  - Pros: clear control, easy to trace, easy to add workers.
+  - Cons: the supervisor is a bottleneck and single point of failure; every
+    hop adds an LLM call.
+  - Often implemented as "agents as tools": each worker is exposed to the
+    supervisor as a tool it can call.
+
+3.2 Hierarchical (supervisor of supervisors)
+  - Supervisors manage teams, and a top-level supervisor manages the
+    supervisors. Example: a "research team" and a "writing team".
+  - Use for large, complex tasks; adds depth, latency, and cost.
+
+3.3 Handoff / decentralized (sometimes called swarm)
+  - Agents pass control directly to each other ("hand off" the
+    conversation) based on what is needed. The active agent changes over
+    time.
+  - Example: triage agent -> hands off to billing agent -> hands off to
+    refunds agent.
+  - Pros: fewer hops; each agent owns its part of the conversation.
+  - Cons: harder to see the global plan; risk of agents bouncing control
+    back and forth.
+
+3.4 Network / peer-to-peer
+  - Any agent can call any other agent. Most flexible, least predictable.
+    Hard to debug; rarely the best first choice.
+
+3.5 Blackboard / shared state
+  - Agents read from and write to a shared workspace (a "blackboard" or a
+    shared state object). A controller decides which agent acts next based
+    on the state.
+  - Common in graph-based frameworks, where nodes (agents or functions)
+    update a shared state.
+
+3.6 Debate and critique
+  - Multiple agents propose answers and critique each other; a judge agent
+    picks or merges the result. Can improve reasoning on hard questions at
+    a high token cost.
+
+======================================================================
+4. CORE ORCHESTRATION CONCEPTS
+======================================================================
+
+4.1 Control flow: who decides the next step?
+  - Code-defined (workflow): deterministic; easiest to test.
+  - LLM-defined (agentic): flexible; must be bounded by limits.
+  - Hybrid: a fixed graph where some nodes are agents. Usually the best
+    balance in production.
+
+4.2 State
+  - The information carried between steps: messages, intermediate results,
+    plans, retrieved documents, tool outputs.
+  - Keep state explicit and structured (e.g. a typed dictionary or class),
+    not just a growing chat transcript.
+  - Checkpointing: saving state after each step lets you resume after a
+    crash, replay for debugging, or pause for human approval.
+
+4.3 Context passing between agents
+  - A worker agent should receive only what it needs: a clear task
+    description, relevant inputs, expected output format, and constraints.
+  - Passing the entire conversation to every agent wastes tokens and can
+    confuse the worker.
+  - Workers should return concise, structured results (e.g. JSON or a short
+    summary), not their whole reasoning transcript.
+  - A common failure is the orchestrator giving vague instructions
+    ("research this"), causing workers to duplicate effort or miss the
+    point. Good delegation states the objective, output format, tools or
+    sources to use, and boundaries of the subtask.
+
+4.4 Termination
+  - Every loop needs stop conditions: a final answer, a maximum number of
+    steps or rounds, a time or token budget, or an evaluator accepting the
+    result.
+  - Without them, agents can loop forever or rack up large costs.
+
+4.5 Error handling
+  - Tool calls fail (timeouts, bad arguments, rate limits). Return the error
+    as an observation so the agent can adjust, and add retries with backoff
+    in code for transient errors.
+  - Validate structured outputs with a schema; re-ask on invalid output.
+  - Fallbacks: a smaller model, a cached answer, or a graceful "I could not
+    complete this."
+
+4.6 Human-in-the-loop
+  - Pause before irreversible or high-impact actions (sending email,
+    deleting data, spending money) and ask for approval.
+  - Let humans edit the plan or state, then resume.
+
+======================================================================
+5. COMMUNICATION AND INTEROPERABILITY
+======================================================================
+
+  - Tool calling (function calling): the model outputs a structured call
+    (tool name + JSON arguments); your code runs it and returns the result.
+    This is the basic mechanism behind almost all agent orchestration.
+  - Model Context Protocol (MCP): an open protocol for connecting LLM
+    applications to tools and data sources through a standard client-server
+    interface, so one tool server can be reused by many applications.
+  - Agent-to-Agent protocol (A2A): an open protocol for agents built on
+    different frameworks or by different vendors to discover each other's
+    capabilities and exchange tasks.
+  - Message formats: structured outputs (JSON with a schema) make results
+    between agents reliable to parse.
+
+======================================================================
+6. FRAMEWORKS (LANDSCAPE)
+======================================================================
+
+Frameworks change quickly; check current documentation. Common options:
+
+  - LangGraph: models agents and workflows as a graph of nodes and edges
+    with shared state, conditional edges, checkpointing, and
+    human-in-the-loop interrupts. Good for explicit, controllable
+    orchestration.
+  - CrewAI: role-based multi-agent "crews" with tasks and processes
+    (sequential or hierarchical).
+  - Microsoft AutoGen / Agent Framework: conversational multi-agent
+    patterns where agents exchange messages.
+  - OpenAI Agents SDK: agents, tools, handoffs, guardrails, and tracing.
+  - Claude Agent SDK: the agent loop behind Claude Code, with tools,
+    subagents, and MCP support.
+  - LlamaIndex workflows: event-driven orchestration, strong on data and
+    retrieval.
+  - Plain code: a while-loop around a tool-calling API is often enough and
+    the easiest to understand. Many teams start here.
+
+Choosing: prefer the framework whose abstractions you can debug. Make sure
+you understand what prompts and calls it sends under the hood.
+
+======================================================================
+7. EXAMPLE: ORCHESTRATED SMART STUDY BUDDY (VERSION 2)
+======================================================================
+
+Goal: one assistant that answers questions, makes quizzes, and summarizes
+chapters from a student's notes.
+
+Design (supervisor with a shared retrieval tool):
+
+  Student request
+        |
+  Orchestrator (router / supervisor)
+        |-- Q&A agent         -> search_notes tool
+        |-- Quiz agent        -> search_notes tool
+        |-- Summarizer agent  -> search_notes tool
+                                       |
+                                  Vector index (Pinecone)
+
+  Ingestion (load -> chunk -> embed -> upsert) stays a plain pipeline,
+  not an agent: it has no decisions to make.
+
+Flow for "Quiz me on loops in my Python notes":
+  1. Orchestrator classifies the intent as QUIZ, extracts topic = "loops",
+     subject = "python".
+  2. Quiz agent calls search_notes("loops", subject="python").
+  3. Quiz agent writes 5 questions with answers and page citations.
+  4. Optional evaluator checks each question is answerable from the cited
+     passage.
+  5. Orchestrator returns the quiz and stores it in session state, so a
+     follow-up ("grade my answers") goes back to the quiz agent.
+
+Design choices to justify:
+  - Why routing instead of one large agent: separate prompts are simpler
+    and easier to evaluate.
+  - Why a shared tool: all agents read notes the same way; retrieval can be
+    improved (hybrid search, re-ranking) in one place.
+  - Limits: maximum tool calls per request, and a fallback to plain Q&A if
+    the intent is unclear.
+
+======================================================================
+8. TRADE-OFFS AND WHEN NOT TO ORCHESTRATE
+======================================================================
+
+Costs of more agents:
+  - Latency: each hop is at least one more LLM call.
+  - Tokens: context is repeated across agents; multi-agent systems can use
+    several times the tokens of a single agent.
+  - Errors compound: if each step is 95% reliable, five steps in sequence
+    are only about 77% reliable (0.95^5).
+  - Debugging: failures can come from any agent or any handoff.
+
+Use multi-agent orchestration when:
+  - Subtasks are genuinely different and benefit from separate prompts,
+    tools, or models.
+  - Work can run in parallel (e.g. researching several sources at once).
+  - A single agent's context or tool list has become too large.
+
+Avoid it when:
+  - A single prompt or a fixed workflow already meets your quality bar.
+  - Steps are tightly dependent and need shared, detailed context.
+  - Latency or cost budgets are tight.
+
+======================================================================
+9. KEY TAKEAWAYS
+======================================================================
+
+  - Workflows: code controls the flow. Agents: the LLM controls the flow.
+  - Five core workflow patterns: prompt chaining, routing, parallelization,
+    orchestrator-workers, evaluator-optimizer.
+  - Main multi-agent architectures: supervisor, hierarchical, handoff,
+    network, blackboard.
+  - Good orchestration means explicit state, clear delegation, structured
+    outputs, stop conditions, error handling, and human approval for risky
+    actions.
+  - Start simple; add agents only when evaluation shows they help.
+
+======================================================================
+10. REVIEW QUESTIONS
+======================================================================
+
+  1. What is the difference between a workflow and an agent?
+  2. Describe the agent loop in four steps.
+  3. How is orchestrator-workers different from parallelization?
+  4. When would you use the evaluator-optimizer pattern?
+  5. What are the pros and cons of the supervisor architecture?
+  6. What is a handoff, and what risk does it introduce?
+  7. What should a good task delegation to a worker agent include?
+  8. Name three stop conditions for an agent loop.
+  9. If each of 5 sequential steps is 95% reliable, what is the overall
+     reliability?
+ 10. What problem does the Model Context Protocol (MCP) solve?

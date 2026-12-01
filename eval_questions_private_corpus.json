@@ -1,0 +1,82 @@
+[
+  {
+    "question": "What does RRF stand for and what is the formula for the RRF score?",
+    "expected_keywords": ["reciprocal rank fusion", "1 / (k + rank"]
+  },
+  {
+    "question": "What value of k is commonly used in Reciprocal Rank Fusion?",
+    "expected_keywords": ["60"]
+  },
+  {
+    "question": "Why can dense embeddings miss an exact-term query like an error code?",
+    "expected_keywords": ["exact token", "blur", "identifier", "rare"]
+  },
+  {
+    "question": "What is the difference between a bi-encoder and a cross-encoder?",
+    "expected_keywords": ["separately", "together", "[CLS]", "precomputed"]
+  },
+  {
+    "question": "Which Pinecone distance metric is required for sparse-dense vectors?",
+    "expected_keywords": ["dotproduct", "dot product"]
+  },
+  {
+    "question": "What does MRR measure in retrieval evaluation?",
+    "expected_keywords": ["reciprocal rank", "first relevant"]
+  },
+  {
+    "question": "What is the difference between a workflow and an agent?",
+    "expected_keywords": ["developer defines", "llm decides", "loop"]
+  },
+  {
+    "question": "What is the orchestrator-workers pattern and how is it different from parallelization?",
+    "expected_keywords": ["not fixed in advance", "orchestrator decides", "delegates"]
+  },
+  {
+    "question": "What is the supervisor multi-agent architecture and what are its drawbacks?",
+    "expected_keywords": ["bottleneck", "single point of failure", "hub-and-spoke"]
+  },
+  {
+    "question": "What is the lethal trifecta for agents?",
+    "expected_keywords": ["private data", "untrusted content", "externally"]
+  },
+  {
+    "question": "What are the three types of long-term memory for agents?",
+    "expected_keywords": ["semantic", "episodic", "procedural"]
+  },
+  {
+    "question": "What is ReAct?",
+    "expected_keywords": ["reason + act", "reasoning", "observation"]
+  },
+  {
+    "question": "How do the query, key and value work in the attention mechanism?",
+    "expected_keywords": ["softmax", "weighted average", "key"]
+  },
+  {
+    "question": "Why do Transformers use positional encoding?",
+    "expected_keywords": ["order", "sequence"]
+  },
+  {
+    "question": "What are the four components of a latent diffusion model?",
+    "expected_keywords": ["text encoder", "u-net", "variational autoencoder", "scheduler"]
+  },
+  {
+    "question": "Who created Python and in what year was it released?",
+    "expected_keywords": ["guido", "1991"]
+  },
+  {
+    "question": "What is the capital of France?",
+    "answerable": false
+  },
+  {
+    "question": "What is the derivative of x squared?",
+    "answerable": false
+  },
+  {
+    "question": "What is the boiling point of water at sea level?",
+    "answerable": false
+  },
+  {
+    "question": "How do I configure Kubernetes autoscaling for a deployment?",
+    "answerable": false
+  }
+]

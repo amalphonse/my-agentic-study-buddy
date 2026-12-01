@@ -1,0 +1,6123 @@
+{
+  "settings": {
+    "embeddings": "hf",
+    "llm_model": "gpt-4o-mini",
+    "router_model": "gpt-4o-mini",
+    "k": 3,
+    "chunk_size": 1000,
+    "chunk_overlap": 200,
+    "retrieval": "hybrid",
+    "rrf_k": 60,
+    "fused_k": 15,
+    "candidates_k": 20,
+    "reranker": "local",
+    "rerank_top_n": 4,
+    "min_rerank_score": null,
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "max_agent_steps": 3,
+    "history_turns": 6,
+    "quiz_max_questions": 10,
+    "moderation": true,
+    "pipeline": "v2"
+  },
+  "summary": {
+    "questions": 35,
+    "retrieval_hit_rate": 0.862,
+    "answer_hit_rate": 0.897,
+    "refusal_rate": 1.0,
+    "avg_seconds": 8.46,
+    "avg_llm_calls": 2.9143,
+    "avg_cost_usd": 0.0004,
+    "avg_step_ms": {
+      "agent": 7516,
+      "dense_search": 476,
+      "fuse": 1,
+      "guardrail_in": 431,
+      "guardrail_out": 0,
+      "llm": 3461,
+      "rerank": 4495,
+      "retrieve": 4975,
+      "route": 1161,
+      "search_notes": 4975,
+      "sparse_search": 2
+    }
+  },
+  "results": [
+    {
+      "question": "Why can dense embeddings miss an exact-term query like an error code?",
+      "answerable": true,
+      "answer": "Dense embeddings can miss exact-term queries like error codes because they capture meaning but blur exact tokens such as error codes (\"ERR_502\"), product names, acronyms, IDs, and function names. This results in a weakness for exact tokens, rare words, numbers, and identifiers, making them less effective for queries that require precise matches [rag_hybrid_search_reranking.txt]. \n\nThe notes do not cover: specific examples of how dense embeddings handle other types of queries.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 20.92,
+      "trace": {
+        "request_id": "8fad20799f9f4d7a",
+        "langfuse_trace_id": null,
+        "total_ms": 20923.8,
+        "timings_ms": {
+          "guardrail_in": 1107.2,
+          "route": 1502.2,
+          "llm": 3885.3,
+          "agent": 18313.8,
+          "search_notes": 15903.7,
+          "retrieve": 15903.5,
+          "dense_search": 8938.2,
+          "sparse_search": 0.8,
+          "fuse": 0.6,
+          "rerank": 6963.3,
+          "guardrail_out": 0.3
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000401
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 1107.2,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 1107.3,
+            "ms": 1502.2,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation regarding why dense embeddings may not capture exact-term queries."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1117.5,
+            "ms": 1491.0,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 384,
+              "out": 45
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 2609.5,
+            "ms": 18313.8,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 2614.6,
+            "ms": 755.6,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 387,
+              "out": 21
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 3371.3,
+            "ms": 15903.7,
+            "attrs": {
+              "query_chars": 49,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 3371.4,
+            "ms": 15903.5,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 3371.4,
+            "ms": 8938.2,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 12310.1,
+            "ms": 0.8,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 12310.9,
+            "ms": 0.6,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 12311.6,
+            "ms": 6963.3,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 19284.4,
+            "ms": 1638.6,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1251,
+              "out": 96
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 20923.3,
+            "ms": 0.3,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What does RRF stand for?",
+      "answerable": true,
+      "answer": "RRF stands for Reciprocal Rank Fusion. It is a method that combines result lists using only rank positions, not raw scores, with the formula: \n\n\\[ RRF\\_score(d) = \\sum \\left( \\frac{1}{k + rank_r(d)} \\right) \\]\n\nwhere \\( rank_r(d) \\) is the position of document \\( d \\) in list \\( r \\) and \\( k \\) is a constant, commonly set to 60 [rag_hybrid_search_reranking.txt].",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 5.54,
+      "trace": {
+        "request_id": "27fbbb28e6d74af1",
+        "langfuse_trace_id": null,
+        "total_ms": 5542.0,
+        "timings_ms": {
+          "guardrail_in": 323.9,
+          "route": 818.9,
+          "llm": 3084.2,
+          "agent": 4398.7,
+          "search_notes": 2084.7,
+          "retrieve": 2084.7,
+          "dense_search": 140.4,
+          "sparse_search": 0.9,
+          "fuse": 0.4,
+          "rerank": 1942.7,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000397
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 323.9,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 324.0,
+            "ms": 818.9,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for a definition or explanation of the acronym RRF."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 328.9,
+            "ms": 812.1,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 377,
+              "out": 42
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1143.0,
+            "ms": 4398.7,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1181.9,
+            "ms": 694.4,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 380,
+              "out": 15
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 1878.6,
+            "ms": 2084.7,
+            "attrs": {
+              "query_chars": 3,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 1878.7,
+            "ms": 2084.7,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 1878.7,
+            "ms": 140.4,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2019.2,
+            "ms": 0.9,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2020.1,
+            "ms": 0.4,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2020.6,
+            "ms": 1942.7,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 3963.9,
+            "ms": 1577.7,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1224,
+              "out": 109
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 5541.7,
+            "ms": 0.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What value of k is commonly used in Reciprocal Rank Fusion?",
+      "answerable": true,
+      "answer": "The value of k commonly used in Reciprocal Rank Fusion (RRF) is 60. This value helps to reduce the dominance of the very top ranks, allowing a document that is ranked well in both lists to beat one that is ranked first in only one list [rag_hybrid_search_reranking.txt].",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 16.15,
+      "trace": {
+        "request_id": "fc2d96118e41417b",
+        "langfuse_trace_id": null,
+        "total_ms": 16148.6,
+        "timings_ms": {
+          "guardrail_in": 681.3,
+          "route": 1090.8,
+          "llm": 3734.6,
+          "agent": 14374.7,
+          "search_notes": 11693.7,
+          "retrieve": 11693.0,
+          "dense_search": 141.9,
+          "sparse_search": 2.2,
+          "fuse": 0.6,
+          "rerank": 11547.9,
+          "guardrail_out": 1.2
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000383
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 681.3,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 681.3,
+            "ms": 1090.8,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for a specific value related to a concept in Reciprocal Rank Fusion, which qualifies as a question."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 685.9,
+            "ms": 1085.2,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 383,
+              "out": 54
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1772.2,
+            "ms": 14374.7,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1791.5,
+            "ms": 1114.7,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 386,
+              "out": 20
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2907.2,
+            "ms": 11693.7,
+            "attrs": {
+              "query_chars": 30,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2907.2,
+            "ms": 11693.0,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2907.2,
+            "ms": 141.9,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 3049.3,
+            "ms": 2.2,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 3051.4,
+            "ms": 0.6,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 3052.1,
+            "ms": 11547.9,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 14611.9,
+            "ms": 1534.7,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1230,
+              "out": 64
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 16147.0,
+            "ms": 1.2,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What do the k1 and b parameters in BM25 control?",
+      "answerable": true,
+      "answer": "The k1 and b parameters in BM25 control the term frequency saturation and document length normalization, respectively. Specifically, k1 adjusts the influence of term frequency on the score, with higher values leading to greater saturation effects. The b parameter determines the degree to which document length affects the score, with values between 0 and 1 indicating how much normalization should be applied based on the average document length [rag_hybrid_search_reranking.txt].",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": false,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 25.7,
+      "trace": {
+        "request_id": "6da3a0bc31154b90",
+        "langfuse_trace_id": null,
+        "total_ms": 25702.1,
+        "timings_ms": {
+          "guardrail_in": 922.5,
+          "route": 1156.1,
+          "llm": 4654.4,
+          "agent": 23621.2,
+          "search_notes": 20068.9,
+          "retrieve": 20067.6,
+          "dense_search": 959.6,
+          "sparse_search": 3.3,
+          "fuse": 3.9,
+          "rerank": 19100.2,
+          "guardrail_out": 1.1
+        },
+        "llm": {
+          "calls": 4,
+          "cost_usd": 0.000759
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 922.5,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 923.1,
+            "ms": 1156.1,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation of specific parameters in the BM25 algorithm, which fits the qa intent."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 951.8,
+            "ms": 1126.3,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 383,
+              "out": 50
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 2079.3,
+            "ms": 23621.2,
+            "attrs": {
+              "agent": "qa",
+              "steps": 3,
+              "tool_calls": 2,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 2092.3,
+            "ms": 797.0,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 386,
+              "out": 21
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2895.6,
+            "ms": 12832.3,
+            "attrs": {
+              "query_chars": 27,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2895.6,
+            "ms": 12831.1,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2895.7,
+            "ms": 805.5,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 3701.4,
+            "ms": 3.1,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 3704.6,
+            "ms": 3.0,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 3707.7,
+            "ms": 12019.1,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 15728.6,
+            "ms": 1085.6,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1320,
+              "out": 19
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 16815.5,
+            "ms": 7236.6,
+            "attrs": {
+              "query_chars": 20,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 16815.6,
+            "ms": 7236.5,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 16815.6,
+            "ms": 154.1,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 16969.8,
+            "ms": 0.1,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 16969.9,
+            "ms": 0.9,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 16970.8,
+            "ms": 7081.1,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 24052.9,
+            "ms": 1645.5,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 2251,
+              "out": 90
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 25700.6,
+            "ms": 1.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which Pinecone metric is required for sparse-dense vectors?",
+      "answerable": true,
+      "answer": "The required metric for sparse-dense vectors in Pinecone is the dotproduct metric [rag_hybrid_search_reranking.txt].",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 13.43,
+      "trace": {
+        "request_id": "41a6aee68e4c4380",
+        "langfuse_trace_id": null,
+        "total_ms": 13430.6,
+        "timings_ms": {
+          "guardrail_in": 714.4,
+          "route": 1773.3,
+          "llm": 3830.4,
+          "agent": 10942.0,
+          "search_notes": 8854.3,
+          "retrieve": 8854.2,
+          "dense_search": 203.9,
+          "sparse_search": 3.4,
+          "fuse": 1.7,
+          "rerank": 8644.8,
+          "guardrail_out": 0.0
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000347
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 714.4,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 715.1,
+            "ms": 1773.3,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation about a specific metric related to Pinecone and sparse-dense vectors."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 727.1,
+            "ms": 1759.3,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 382,
+              "out": 50
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 2488.5,
+            "ms": 10942.0,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 2500.6,
+            "ms": 986.8,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 385,
+              "out": 21
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 3491.1,
+            "ms": 8854.3,
+            "attrs": {
+              "query_chars": 36,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 3491.2,
+            "ms": 8854.2,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 3491.2,
+            "ms": 203.9,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 3695.3,
+            "ms": 3.4,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 3698.7,
+            "ms": 1.7,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 3700.5,
+            "ms": 8644.8,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 12346.2,
+            "ms": 1084.2,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1153,
+              "out": 27
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 13430.5,
+            "ms": 0.0,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is the difference between a bi-encoder and a cross-encoder?",
+      "answerable": true,
+      "answer": "A bi-encoder is a neural embedding model that turns text into dense vectors, allowing for the scoring of queries and passages separately. This means it can efficiently retrieve documents based on semantic similarity but lacks the ability to compare them word by word, which can lead to shallow ranking and issues with vocabulary mismatch [rag_hybrid_search_reranking.txt].\n\nIn contrast, a cross-encoder feeds the query and passage together into one transformer, allowing for attention to run across both texts. This enables the model to determine if the passage answers the question, handle negation, and weigh specific words, resulting in much higher accuracy. However, it requires one model call per (query, passage) pair, meaning nothing can be precomputed [rag_hybrid_search_reranking.txt].\n\nThe notes do not cover specific examples or applications of bi-encoders and cross-encoders.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 10.3,
+      "trace": {
+        "request_id": "450b65a197f54238",
+        "langfuse_trace_id": null,
+        "total_ms": 10303.5,
+        "timings_ms": {
+          "guardrail_in": 705.0,
+          "route": 1001.6,
+          "llm": 3870.3,
+          "agent": 8596.7,
+          "search_notes": 5707.3,
+          "retrieve": 5707.2,
+          "dense_search": 272.3,
+          "sparse_search": 2.9,
+          "fuse": 1.8,
+          "rerank": 5429.8,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000571
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 705.0,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 705.1,
+            "ms": 1001.6,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.95,
+              "fallback": "The user is asking for a comparison between two concepts, which fits the question/answer intent."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 709.7,
+            "ms": 996.3,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 385,
+              "out": 51
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1706.7,
+            "ms": 8596.7,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 2,
+              "passages": 6,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1716.6,
+            "ms": 867.9,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 388,
+              "out": 48
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2588.8,
+            "ms": 3486.8,
+            "attrs": {
+              "query_chars": 10,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2588.8,
+            "ms": 3486.7,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2588.8,
+            "ms": 132.7,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2721.7,
+            "ms": 1.5,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2723.2,
+            "ms": 1.3,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2724.6,
+            "ms": 3351.0,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 6076.2,
+            "ms": 2220.5,
+            "attrs": {
+              "query_chars": 13,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 6076.2,
+            "ms": 2220.4,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 6076.2,
+            "ms": 139.6,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 6216.0,
+            "ms": 1.4,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 6217.4,
+            "ms": 0.4,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 6217.9,
+            "ms": 2078.8,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 8297.2,
+            "ms": 2006.1,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1939,
+              "out": 175
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 10303.4,
+            "ms": 0.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "Why is re-ranking applied only to a small candidate set?",
+      "answerable": true,
+      "answer": "Re-ranking is applied only to a small candidate set because re-rankers have input length limits, and processing a larger set can significantly increase latency. For example, re-ranking 50 passages with a small local cross-encoder can take tens to hundreds of milliseconds on CPU, and using an API adds additional network time [rag_hybrid_search_reranking.txt]. \n\nThe notes do not cover: specific examples or further details on the implications of re-ranking larger sets.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": false,
+      "answer_hit": false,
+      "refused": null,
+      "seconds": 10.86,
+      "trace": {
+        "request_id": "4b6c5eed2bcf4e3b",
+        "langfuse_trace_id": null,
+        "total_ms": 10861.8,
+        "timings_ms": {
+          "guardrail_in": 317.9,
+          "route": 1074.2,
+          "llm": 4021.9,
+          "agent": 9469.4,
+          "search_notes": 6501.1,
+          "retrieve": 6500.6,
+          "dense_search": 279.3,
+          "sparse_search": 3.6,
+          "fuse": 3.2,
+          "rerank": 6213.5,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 4,
+          "cost_usd": 0.000724
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 317.9,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 317.9,
+            "ms": 1074.2,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation regarding the application of re-ranking to a small candidate set, which fits the definition of a question."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 320.6,
+            "ms": 1070.6,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 382,
+              "out": 54
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1392.1,
+            "ms": 9469.4,
+            "attrs": {
+              "agent": "qa",
+              "steps": 3,
+              "tool_calls": 2,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1399.5,
+            "ms": 688.7,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 385,
+              "out": 22
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2090.4,
+            "ms": 4130.2,
+            "attrs": {
+              "query_chars": 48,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2090.5,
+            "ms": 4130.0,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2090.5,
+            "ms": 135.7,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2226.3,
+            "ms": 2.9,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2229.2,
+            "ms": 2.5,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2232.2,
+            "ms": 3988.0,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 6225.6,
+            "ms": 735.1,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1229,
+              "out": 19
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 6961.6,
+            "ms": 2370.8,
+            "attrs": {
+              "query_chars": 38,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 6961.6,
+            "ms": 2370.7,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 6961.6,
+            "ms": 143.7,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 7105.4,
+            "ms": 0.7,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 7106.1,
+            "ms": 0.7,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 7106.8,
+            "ms": 2225.4,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 9333.2,
+            "ms": 1527.4,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 2070,
+              "out": 95
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 10861.6,
+            "ms": 0.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "How can a re-ranker score help reduce hallucination?",
+      "answerable": true,
+      "answer": "A re-ranker score can help reduce hallucination by serving as a relevance threshold. If even the best passage scores low, the system should respond with \"not in your notes\" instead of making a guess, which minimizes the risk of providing incorrect information [rag_hybrid_search_reranking.txt, p.4.5].",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 7.19,
+      "trace": {
+        "request_id": "6ef6cffdd97e466f",
+        "langfuse_trace_id": null,
+        "total_ms": 7187.4,
+        "timings_ms": {
+          "guardrail_in": 695.7,
+          "route": 1590.7,
+          "llm": 3563.5,
+          "agent": 4897.9,
+          "search_notes": 2914.8,
+          "retrieve": 2914.7,
+          "dense_search": 159.9,
+          "sparse_search": 2.4,
+          "fuse": 0.6,
+          "rerank": 2751.6,
+          "guardrail_out": 3.0
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000387
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 695.7,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 695.8,
+            "ms": 1590.7,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation of how a re-ranker score can help reduce hallucination, which fits the definition of a question."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 697.3,
+            "ms": 1588.0,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 382,
+              "out": 60
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 2286.5,
+            "ms": 4897.9,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 2292.3,
+            "ms": 703.4,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 385,
+              "out": 20
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2996.9,
+            "ms": 2914.8,
+            "attrs": {
+              "query_chars": 36,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2997.0,
+            "ms": 2914.7,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2997.0,
+            "ms": 159.9,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 3157.0,
+            "ms": 2.4,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 3159.5,
+            "ms": 0.6,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 3160.0,
+            "ms": 2751.6,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 5912.2,
+            "ms": 1272.1,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1227,
+              "out": 67
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 7184.4,
+            "ms": 3.0,
+            "attrs": {
+              "flags": [
+                "no_citation"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What does MRR measure, and how is it different from recall@k?",
+      "answerable": true,
+      "answer": "Mean Reciprocal Rank (MRR) measures the effectiveness of a retrieval system by calculating the average of the reciprocal ranks of the first relevant document for a set of queries. It focuses on the position of the first relevant result, giving higher scores to systems that return relevant documents earlier in the ranking.\n\nRecall@k, on the other hand, measures the proportion of relevant documents retrieved in the top k results. It assesses how many of the relevant documents are included in the top k results, regardless of their rank.\n\nThe key difference is that MRR emphasizes the rank of the first relevant document, while recall@k evaluates the overall presence of relevant documents within the top k results [rag_hybrid_search_reranking.txt].",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "agentic_system_design.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 11.67,
+      "trace": {
+        "request_id": "1c73a23422bd42a4",
+        "langfuse_trace_id": null,
+        "total_ms": 11669.2,
+        "timings_ms": {
+          "guardrail_in": 295.6,
+          "route": 1030.7,
+          "llm": 4288.3,
+          "agent": 10342.6,
+          "search_notes": 7068.1,
+          "retrieve": 7068.0,
+          "dense_search": 271.6,
+          "sparse_search": 2.0,
+          "fuse": 1.1,
+          "rerank": 6792.8,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000599
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 295.6,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 295.7,
+            "ms": 1030.7,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.95,
+              "fallback": "The user is asking for an explanation of MRR and its difference from recall@k, which fits the qa intent."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 301.1,
+            "ms": 1023.3,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 386,
+              "out": 55
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1326.3,
+            "ms": 10342.6,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 2,
+              "passages": 5,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1332.1,
+            "ms": 1283.9,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 389,
+              "out": 49
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2617.3,
+            "ms": 4346.9,
+            "attrs": {
+              "query_chars": 11,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2617.3,
+            "ms": 4346.8,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2617.3,
+            "ms": 120.1,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2737.6,
+            "ms": 0.1,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2737.7,
+            "ms": 0.5,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2738.2,
+            "ms": 4225.9,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 6965.2,
+            "ms": 2721.2,
+            "attrs": {
+              "query_chars": 8,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 6965.2,
+            "ms": 2721.1,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 6965.2,
+            "ms": 151.5,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 7116.8,
+            "ms": 1.9,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 7118.7,
+            "ms": 0.7,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 7119.4,
+            "ms": 2566.9,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 9687.0,
+            "ms": 1981.1,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 2224,
+              "out": 145
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 11669.0,
+            "ms": 0.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "In weighted hybrid search, what does alpha = 0 mean?",
+      "answerable": true,
+      "answer": "In weighted hybrid search, when alpha = 0, it indicates a pure sparse retrieval method. This means that the hybrid score will be entirely based on the sparse score, with no contribution from the dense score. In contrast, an alpha of 1.0 would represent a pure dense retrieval method [rag_hybrid_search_reranking.txt]. \n\nThe notes do not cover: specific applications or implications of using alpha = 0 in practice.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 8.2,
+      "trace": {
+        "request_id": "8f45ac60fac0449d",
+        "langfuse_trace_id": null,
+        "total_ms": 8199.1,
+        "timings_ms": {
+          "guardrail_in": 787.0,
+          "route": 1059.2,
+          "llm": 3455.7,
+          "agent": 6352.6,
+          "search_notes": 3942.4,
+          "retrieve": 3942.3,
+          "dense_search": 126.5,
+          "sparse_search": 0.4,
+          "fuse": 0.8,
+          "rerank": 3814.5,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000384
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 787.0,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 787.0,
+            "ms": 1059.2,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation of a specific concept related to weighted hybrid search."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 790.2,
+            "ms": 1055.2,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 383,
+              "out": 45
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1846.3,
+            "ms": 6352.6,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1851.3,
+            "ms": 1018.0,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 386,
+              "out": 20
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2870.4,
+            "ms": 3942.4,
+            "attrs": {
+              "query_chars": 32,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2870.4,
+            "ms": 3942.3,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2870.4,
+            "ms": 126.5,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2997.0,
+            "ms": 0.4,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2997.4,
+            "ms": 0.8,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2998.2,
+            "ms": 3814.5,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 6815.6,
+            "ms": 1382.5,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1168,
+              "out": 90
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 8199.0,
+            "ms": 0.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is HyDE?",
+      "answerable": true,
+      "answer": "HyDE stands for Hypothetical Document Embeddings. It is a technique where a language model (LLM) writes a fake answer, embeds it, and then searches with that embedding [rag_hybrid_search_reranking.txt]. \n\nThe notes do not cover: additional details about its applications or effectiveness.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 4.92,
+      "trace": {
+        "request_id": "2a26c2b786364913",
+        "langfuse_trace_id": null,
+        "total_ms": 4915.2,
+        "timings_ms": {
+          "guardrail_in": 273.7,
+          "route": 965.1,
+          "llm": 2524.9,
+          "agent": 3676.2,
+          "search_notes": 2071.3,
+          "retrieve": 2071.2,
+          "dense_search": 145.2,
+          "sparse_search": 0.1,
+          "fuse": 0.3,
+          "rerank": 1925.4,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000356
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 273.7,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 273.8,
+            "ms": 965.1,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation or definition of HyDE."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 279.4,
+            "ms": 956.7,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 375,
+              "out": 40
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1238.9,
+            "ms": 3676.2,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1266.9,
+            "ms": 572.8,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 378,
+              "out": 15
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 1847.8,
+            "ms": 2071.3,
+            "attrs": {
+              "query_chars": 4,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 1847.8,
+            "ms": 2071.2,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 1847.9,
+            "ms": 145.2,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 1993.2,
+            "ms": 0.1,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 1993.3,
+            "ms": 0.3,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 1993.7,
+            "ms": 1925.4,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 3919.4,
+            "ms": 995.5,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1146,
+              "out": 63
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 4915.1,
+            "ms": 0.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is the RRF score of a document ranked 1st in one list and 4th in another, with k = 60?",
+      "answerable": true,
+      "answer": "To compute the RRF score of a document ranked 1st in one list and 4th in another with \\( k = 60 \\), we use the formula:\n\n\\[\n\\text{RRF\\_score}(d) = \\sum \\left( \\frac{1}{k + \\text{rank}_r(d)} \\right)\n\\]\n\nFor the document in question:\n- In the first list, the rank is 1.\n- In the second list, the rank is 4.\n\nCalculating the contributions from both lists:\n\n1. From the first list:\n   \\[\n   \\frac{1}{60 + 1} = \\frac{1}{61} \\approx 0.01639\n   \\]\n\n2. From the second list:\n   \\[\n   \\frac{1}{60 + 4} = \\frac{1}{64} \\approx 0.015625\n   \\]\n\nNow, summing these contributions:\n\\[\n\\text{RRF\\_score}(d) \\approx 0.01639 + 0.015625 \\approx 0.032015\n\\]\n\nThus, the RRF score of the document is approximately 0.032015.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 7.24,
+      "trace": {
+        "request_id": "c6d76877400d4af7",
+        "langfuse_trace_id": null,
+        "total_ms": 7223.2,
+        "timings_ms": {
+          "guardrail_in": 450.5,
+          "route": 1184.6,
+          "llm": 4861.4,
+          "agent": 5587.8,
+          "search_notes": 1896.8,
+          "retrieve": 1896.6,
+          "dense_search": 154.6,
+          "sparse_search": 0.2,
+          "fuse": 0.5,
+          "rerank": 1741.1,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000502
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 450.5,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 450.6,
+            "ms": 1184.6,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation or calculation related to the RRF score, which falls under the category of a question."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 452.9,
+            "ms": 1180.9,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 399,
+              "out": 53
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1635.2,
+            "ms": 5587.8,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1644.4,
+            "ms": 581.8,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 402,
+              "out": 18
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2227.1,
+            "ms": 1896.8,
+            "attrs": {
+              "query_chars": 26,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2227.4,
+            "ms": 1896.6,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2227.4,
+            "ms": 154.6,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2382.1,
+            "ms": 0.2,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2382.3,
+            "ms": 0.5,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2382.8,
+            "ms": 1741.1,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 4124.3,
+            "ms": 3098.6,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1250,
+              "out": 253
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 7223.0,
+            "ms": 0.1,
+            "attrs": {
+              "flags": [
+                "no_citation"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which kind of search is better for a query like ERR_502 or range()?",
+      "answerable": true,
+      "answer": "For a query like \"ERR_502,\" sparse (lexical) search is better, as it is designed to handle exact terms effectively. Similarly, for \"range(),\" sparse search is also more suitable. Both queries benefit from the strengths of sparse search, which excels at retrieving exact tokens and identifiers [rag_hybrid_search_reranking.txt].\n\nThe notes do not cover: specific examples of how each search type performs in practice.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 10.92,
+      "trace": {
+        "request_id": "48133836a11047bf",
+        "langfuse_trace_id": null,
+        "total_ms": 10924.4,
+        "timings_ms": {
+          "guardrail_in": 432.8,
+          "route": 1288.5,
+          "llm": 3522.6,
+          "agent": 9203.0,
+          "search_notes": 6945.2,
+          "retrieve": 6945.1,
+          "dense_search": 315.6,
+          "sparse_search": 2.4,
+          "fuse": 2.0,
+          "rerank": 6624.6,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000538
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 432.8,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 432.8,
+            "ms": 1288.5,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for a comparison of search methods related to specific queries, which fits the definition of a question."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 435.5,
+            "ms": 1284.8,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 386,
+              "out": 50
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1721.3,
+            "ms": 9203.0,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 2,
+              "passages": 6,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1737.9,
+            "ms": 908.0,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 389,
+              "out": 47
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2648.0,
+            "ms": 4458.8,
+            "attrs": {
+              "query_chars": 7,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2648.0,
+            "ms": 4458.7,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2648.1,
+            "ms": 148.4,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2796.6,
+            "ms": 2.4,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2799.0,
+            "ms": 0.4,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2799.4,
+            "ms": 4307.4,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 7107.6,
+            "ms": 2486.4,
+            "attrs": {
+              "query_chars": 7,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 7107.7,
+            "ms": 2486.4,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 7107.7,
+            "ms": 167.3,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 7275.0,
+            "ms": 0.0,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 7275.1,
+            "ms": 1.6,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 7276.7,
+            "ms": 2317.3,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 9594.4,
+            "ms": 1329.8,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 2076,
+              "out": 87
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 10924.3,
+            "ms": 0.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What typically improves when you add re-ranking on top of hybrid search?",
+      "answerable": true,
+      "answer": "Adding re-ranking on top of hybrid search typically improves the precision of the results. In the two-stage retrieval pattern, the first stage (hybrid search) retrieves a broad set of candidates, while the second stage (re-ranking) scores and reorders these candidates to ensure that the most relevant passages are prioritized. This process allows for a more accurate selection of the top results to present to the language model for generating answers [rag_hybrid_search_reranking.txt].\n\nThe notes do not cover specific metrics or examples of improvements in performance.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "agentic_system_design.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 8.11,
+      "trace": {
+        "request_id": "92ace4a14d884945",
+        "langfuse_trace_id": null,
+        "total_ms": 8109.5,
+        "timings_ms": {
+          "guardrail_in": 286.8,
+          "route": 1163.0,
+          "llm": 3267.5,
+          "agent": 6659.0,
+          "search_notes": 4532.7,
+          "retrieve": 4532.4,
+          "dense_search": 173.8,
+          "sparse_search": 0.3,
+          "fuse": 7.7,
+          "rerank": 4350.2,
+          "guardrail_out": 0.5
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000409
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 286.8,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 286.8,
+            "ms": 1163.0,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation about the effects of adding re-ranking to hybrid search, which fits the qa intent."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 292.1,
+            "ms": 1155.4,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 384,
+              "out": 54
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1449.8,
+            "ms": 6659.0,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1460.3,
+            "ms": 683.9,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 387,
+              "out": 17
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2145.6,
+            "ms": 4532.7,
+            "attrs": {
+              "query_chars": 24,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2145.6,
+            "ms": 4532.4,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2145.6,
+            "ms": 173.8,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2319.5,
+            "ms": 0.3,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2319.8,
+            "ms": 7.7,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2327.5,
+            "ms": 4350.2,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 6680.3,
+            "ms": 1428.1,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1238,
+              "out": 108
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 8108.9,
+            "ms": 0.5,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is the difference between a workflow and an agent?",
+      "answerable": true,
+      "answer": "A workflow is defined as a process where the developer specifies the steps and their order in code, allowing LLMs to perform individual steps in a predictable manner. In contrast, an agent is an LLM that operates in a loop, autonomously deciding which actions to take based on observations from its environment until it reaches a goal or a stop condition. This makes agents more flexible but less predictable than workflows [agent_orchestration.txt].\n\nThe notes do not cover specific examples or applications of workflows and agents.",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agentic_system_design.txt",
+        "agent_orchestration.txt",
+        "agentic_system_design.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 14.01,
+      "trace": {
+        "request_id": "f5cfbeaa7b454f29",
+        "langfuse_trace_id": null,
+        "total_ms": 14011.9,
+        "timings_ms": {
+          "guardrail_in": 1160.5,
+          "route": 1080.3,
+          "llm": 3727.3,
+          "agent": 11770.7,
+          "search_notes": 9104.8,
+          "retrieve": 9104.6,
+          "dense_search": 250.1,
+          "sparse_search": 4.4,
+          "fuse": 1.9,
+          "rerank": 8847.6,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000533
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 1160.5,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 1160.6,
+            "ms": 1080.3,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for a comparison between two concepts."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1167.5,
+            "ms": 1071.7,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 381,
+              "out": 39
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 2241.0,
+            "ms": 11770.7,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 2,
+              "passages": 7,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 2248.5,
+            "ms": 963.4,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 384,
+              "out": 44
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 3213.4,
+            "ms": 4433.7,
+            "attrs": {
+              "query_chars": 8,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 3213.5,
+            "ms": 4433.5,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 3213.5,
+            "ms": 127.8,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 3341.5,
+            "ms": 1.0,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 3342.5,
+            "ms": 0.7,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 3343.3,
+            "ms": 4303.7,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 7647.9,
+            "ms": 4671.1,
+            "attrs": {
+              "query_chars": 5,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 7647.9,
+            "ms": 4671.1,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 7647.9,
+            "ms": 122.2,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 7770.3,
+            "ms": 3.5,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 7773.8,
+            "ms": 1.2,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 7775.0,
+            "ms": 4543.9,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 12319.5,
+            "ms": 1692.1,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 2050,
+              "out": 102
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 14011.7,
+            "ms": 0.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "How is orchestrator-workers different from parallelization?",
+      "answerable": true,
+      "answer": "The orchestrator-workers model involves a central orchestrator that breaks a task into subtasks at runtime, delegates them to worker LLMs, and combines their results. The key difference from parallelization is that in orchestrator-workers, the subtasks are not predetermined; the orchestrator decides them based on the input. For example, if the task is to \"compare these three chapters,\" the orchestrator creates a summarization subtask for each chapter and then writes the comparison [agent_orchestration.txt, p.2.4].\n\nIn contrast, parallelization involves splitting a task into independent subtasks that can be executed simultaneously. There are two main variants: sectioning, where tasks are divided into independent subtasks, and voting, where the same task is run multiple times to combine results for higher confidence [agent_orchestration.txt, p.2.3].\n\nThe notes do not cover specific examples of parallelization tasks.",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 10.38,
+      "trace": {
+        "request_id": "b5ee26fbd7ac42f6",
+        "langfuse_trace_id": null,
+        "total_ms": 10383.1,
+        "timings_ms": {
+          "guardrail_in": 330.5,
+          "route": 1019.2,
+          "llm": 4222.4,
+          "agent": 9033.2,
+          "search_notes": 5814.5,
+          "retrieve": 5814.4,
+          "dense_search": 269.3,
+          "sparse_search": 1.5,
+          "fuse": 1.2,
+          "rerank": 5541.9,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000598
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 330.5,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 330.5,
+            "ms": 1019.2,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for a comparison or explanation of two concepts."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 332.5,
+            "ms": 1016.5,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 380,
+              "out": 45
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1349.8,
+            "ms": 9033.2,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 2,
+              "passages": 6,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1360.2,
+            "ms": 941.6,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 383,
+              "out": 48
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2302.5,
+            "ms": 2669.5,
+            "attrs": {
+              "query_chars": 20,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2302.5,
+            "ms": 2669.5,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2302.5,
+            "ms": 150.2,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2452.9,
+            "ms": 0.1,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2453.0,
+            "ms": 0.6,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2453.7,
+            "ms": 2518.3,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 4973.0,
+            "ms": 3145.0,
+            "attrs": {
+              "query_chars": 15,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 4973.0,
+            "ms": 3144.9,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 4973.0,
+            "ms": 119.1,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 5092.3,
+            "ms": 1.4,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 5093.7,
+            "ms": 0.5,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 5094.2,
+            "ms": 3023.7,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 8118.5,
+            "ms": 2264.4,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 2107,
+              "out": 187
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 10383.0,
+            "ms": 0.1,
+            "attrs": {
+              "flags": [
+                "no_citation"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is the main drawback of the supervisor multi-agent architecture?",
+      "answerable": true,
+      "answer": "The main drawback of the supervisor multi-agent architecture is that the supervisor acts as a bottleneck and a single point of failure, and every hop adds an LLM call [agent_orchestration.txt].",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 10.59,
+      "trace": {
+        "request_id": "e966b9f5d8cd4111",
+        "langfuse_trace_id": null,
+        "total_ms": 10591.1,
+        "timings_ms": {
+          "guardrail_in": 314.3,
+          "route": 1063.1,
+          "llm": 3084.3,
+          "agent": 9213.1,
+          "search_notes": 7171.4,
+          "retrieve": 7171.2,
+          "dense_search": 121.9,
+          "sparse_search": 0.3,
+          "fuse": 0.9,
+          "rerank": 7047.8,
+          "guardrail_out": 0.2
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000361
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 314.3,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 314.4,
+            "ms": 1063.1,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation or definition regarding a specific drawback of a topic."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 316.7,
+            "ms": 1056.7,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 382,
+              "out": 47
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1377.5,
+            "ms": 9213.1,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1384.1,
+            "ms": 797.1,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 385,
+              "out": 21
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2182.2,
+            "ms": 7171.4,
+            "attrs": {
+              "query_chars": 56,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2182.2,
+            "ms": 7171.2,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2182.2,
+            "ms": 121.9,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2304.2,
+            "ms": 0.3,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2304.5,
+            "ms": 0.9,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2305.5,
+            "ms": 7047.8,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 9359.9,
+            "ms": 1230.5,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1205,
+              "out": 41
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 10590.7,
+            "ms": 0.2,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is a handoff between agents and what risk does it introduce?",
+      "answerable": true,
+      "answer": "A handoff between agents refers to the process where agents pass control directly to each other based on what is needed, allowing the active agent to change over time. For example, a triage agent may hand off to a billing agent, which then hands off to a refunds agent. This method has the advantage of fewer hops and allows each agent to own its part of the conversation [agent_orchestration.txt, p.3].\n\nHowever, the risk introduced by this handoff process includes the difficulty in seeing the global plan and the potential for agents to bounce control back and forth, which can lead to confusion and inefficiency [agent_orchestration.txt, p.3].",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 12.4,
+      "trace": {
+        "request_id": "dd1b0c72d53c43df",
+        "langfuse_trace_id": null,
+        "total_ms": 12402.8,
+        "timings_ms": {
+          "guardrail_in": 262.8,
+          "route": 1165.0,
+          "llm": 5245.9,
+          "agent": 10974.7,
+          "search_notes": 6870.4,
+          "retrieve": 6870.2,
+          "dense_search": 415.9,
+          "sparse_search": 2.1,
+          "fuse": 2.5,
+          "rerank": 6449.1,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000583
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 262.8,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 262.9,
+            "ms": 1165.0,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation of a concept and its associated risks."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 264.3,
+            "ms": 1162.4,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 384,
+              "out": 44
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1427.9,
+            "ms": 10974.7,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 2,
+              "passages": 5,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1437.0,
+            "ms": 1293.3,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 387,
+              "out": 52
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2740.7,
+            "ms": 4616.2,
+            "attrs": {
+              "query_chars": 22,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2740.7,
+            "ms": 4616.1,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2740.7,
+            "ms": 290.3,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 3031.1,
+            "ms": 1.3,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 3032.4,
+            "ms": 1.6,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 3034.0,
+            "ms": 4322.8,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 7357.7,
+            "ms": 2254.1,
+            "attrs": {
+              "query_chars": 30,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 7357.7,
+            "ms": 2254.1,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 7357.7,
+            "ms": 125.7,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 7483.6,
+            "ms": 0.9,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 7484.5,
+            "ms": 1.0,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 7485.5,
+            "ms": 2126.3,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 9612.4,
+            "ms": 2790.1,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 2189,
+              "out": 136
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 12402.6,
+            "ms": 0.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "If each of 5 sequential steps is 95% reliable, what is the overall reliability?",
+      "answerable": true,
+      "answer": "The notes indicate that if each of 5 sequential steps is 95% reliable, the overall reliability can be calculated using the formula for the reliability of sequential systems, which is the product of the individual reliabilities. Therefore, the overall reliability is \\(0.95^5\\).\n\nThe notes do not cover the specific numerical result of this calculation.",
+      "sources": [
+        "agent_orchestration.txt",
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "rag_hybrid_search_reranking.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": false,
+      "answer_hit": false,
+      "refused": null,
+      "seconds": 13.03,
+      "trace": {
+        "request_id": "e1de0dd9842a4450",
+        "langfuse_trace_id": null,
+        "total_ms": 13027.0,
+        "timings_ms": {
+          "guardrail_in": 349.1,
+          "route": 1239.4,
+          "llm": 4247.5,
+          "agent": 11438.2,
+          "search_notes": 8410.2,
+          "retrieve": 8409.9,
+          "dense_search": 241.6,
+          "sparse_search": 2.0,
+          "fuse": 0.8,
+          "rerank": 8165.1,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 4,
+          "cost_usd": 0.000612
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 349.1,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 349.2,
+            "ms": 1239.4,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation of how to calculate overall reliability based on individual step reliability."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 350.6,
+            "ms": 1237.0,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 389,
+              "out": 47
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1588.6,
+            "ms": 11438.2,
+            "attrs": {
+              "agent": "qa",
+              "steps": 3,
+              "tool_calls": 2,
+              "passages": 6,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1599.1,
+            "ms": 716.3,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 392,
+              "out": 18
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2316.7,
+            "ms": 4975.6,
+            "attrs": {
+              "query_chars": 39,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2316.7,
+            "ms": 4975.6,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2316.7,
+            "ms": 129.9,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2446.8,
+            "ms": 1.9,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2448.7,
+            "ms": 0.5,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2449.2,
+            "ms": 4843.0,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 7292.7,
+            "ms": 771.1,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 994,
+              "out": 16
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 8064.4,
+            "ms": 3434.5,
+            "attrs": {
+              "query_chars": 31,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 8064.4,
+            "ms": 3434.3,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 8064.4,
+            "ms": 111.6,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 8176.2,
+            "ms": 0.1,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 8176.3,
+            "ms": 0.3,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 8176.6,
+            "ms": 3322.0,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 11503.5,
+            "ms": 1523.1,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1696,
+              "out": 71
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 13026.8,
+            "ms": 0.1,
+            "attrs": {
+              "flags": [
+                "no_citation"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What problem does the Model Context Protocol (MCP) solve?",
+      "answerable": true,
+      "answer": "The Model Context Protocol (MCP) solves the problem of connecting large language model (LLM) applications to tools and data sources through a standard client-server interface, allowing one tool server to be reused by many applications [agent_orchestration.txt].",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 5.47,
+      "trace": {
+        "request_id": "3ba423d3d19a4e3a",
+        "langfuse_trace_id": null,
+        "total_ms": 5469.0,
+        "timings_ms": {
+          "guardrail_in": 275.4,
+          "route": 1088.9,
+          "llm": 3350.3,
+          "agent": 4103.7,
+          "search_notes": 1744.6,
+          "retrieve": 1744.5,
+          "dense_search": 151.0,
+          "sparse_search": 4.7,
+          "fuse": 0.6,
+          "rerank": 1588.2,
+          "guardrail_out": 0.9
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.00036
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 275.4,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 275.5,
+            "ms": 1088.9,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation of the problem that MCP addresses, which fits the definition of a question."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 278.7,
+            "ms": 1084.7,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 383,
+              "out": 54
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1364.4,
+            "ms": 4103.7,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1455.0,
+            "ms": 1033.9,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 386,
+              "out": 23
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2491.3,
+            "ms": 1744.6,
+            "attrs": {
+              "query_chars": 46,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2491.3,
+            "ms": 1744.5,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2491.3,
+            "ms": 151.0,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2642.4,
+            "ms": 4.7,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2647.1,
+            "ms": 0.6,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2647.7,
+            "ms": 1588.2,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 4236.3,
+            "ms": 1231.7,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1120,
+              "out": 51
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 5468.1,
+            "ms": 0.9,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "When would you use the evaluator-optimizer pattern?",
+      "answerable": true,
+      "answer": "You would use the evaluator-optimizer pattern when there are clear evaluation criteria and iteration measurably improves the result. In this pattern, one LLM generates a response, another evaluates it against the criteria and provides feedback, and the generator revises the response. This loop continues until the evaluator accepts the response or a maximum number of rounds is reached [agent_orchestration.txt].",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 5.36,
+      "trace": {
+        "request_id": "5327fffbf02e4796",
+        "langfuse_trace_id": null,
+        "total_ms": 5355.0,
+        "timings_ms": {
+          "guardrail_in": 280.1,
+          "route": 1347.8,
+          "llm": 3549.2,
+          "agent": 3726.9,
+          "search_notes": 1512.8,
+          "retrieve": 1511.6,
+          "dense_search": 129.9,
+          "sparse_search": 1.3,
+          "fuse": 1.0,
+          "rerank": 1379.2,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000393
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 280.1,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 280.1,
+            "ms": 1347.8,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation of when to use a specific design pattern, which falls under the category of asking a question."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 281.8,
+            "ms": 1345.2,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 380,
+              "out": 56
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1627.9,
+            "ms": 3726.9,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1636.1,
+            "ms": 931.9,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 383,
+              "out": 18
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2569.6,
+            "ms": 1512.8,
+            "attrs": {
+              "query_chars": 27,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2570.7,
+            "ms": 1511.6,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2570.7,
+            "ms": 129.9,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2700.7,
+            "ms": 1.3,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2702.1,
+            "ms": 1.0,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2703.1,
+            "ms": 1379.2,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 4082.7,
+            "ms": 1272.1,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1250,
+              "out": 77
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 5354.9,
+            "ms": 0.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What should a good task delegation to a worker agent include?",
+      "answerable": true,
+      "answer": "A good task delegation to a worker agent should include a clear task description, relevant inputs, expected output format, and constraints. It is important to avoid vague instructions, as they can lead to duplicated efforts or missed objectives. Good delegation should also state the objective, output format, tools or sources to use, and boundaries of the subtask [agent_orchestration.txt, p.4.3].",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 5.39,
+      "trace": {
+        "request_id": "163097a844b14820",
+        "langfuse_trace_id": null,
+        "total_ms": 5390.3,
+        "timings_ms": {
+          "guardrail_in": 251.6,
+          "route": 1140.8,
+          "llm": 3713.7,
+          "agent": 3997.7,
+          "search_notes": 1411.9,
+          "retrieve": 1411.9,
+          "dense_search": 129.0,
+          "sparse_search": 0.2,
+          "fuse": 0.5,
+          "rerank": 1281.9,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000388
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 251.6,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 251.6,
+            "ms": 1140.8,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation of what elements should be included in a good task delegation, which fits the definition of a question."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 254.0,
+            "ms": 1136.6,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 382,
+              "out": 54
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1392.5,
+            "ms": 3997.7,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1399.4,
+            "ms": 936.0,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 385,
+              "out": 19
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2336.7,
+            "ms": 1411.9,
+            "attrs": {
+              "query_chars": 33,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2336.7,
+            "ms": 1411.9,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2336.7,
+            "ms": 129.0,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2465.9,
+            "ms": 0.2,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2466.1,
+            "ms": 0.5,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2466.6,
+            "ms": 1281.9,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 3749.0,
+            "ms": 1641.1,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1203,
+              "out": 81
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 5390.2,
+            "ms": 0.1,
+            "attrs": {
+              "flags": [
+                "no_citation"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is the lethal trifecta for agents?",
+      "answerable": true,
+      "answer": "The \"lethal trifecta\" refers to a situation where an agent has (1) access to private data, (2) exposure to untrusted content, and (3) the ability to communicate externally. This combination puts the agent at high risk of data exfiltration. To mitigate this risk, it is advised to remove at least one of these three elements where possible [agentic_system_design.txt].",
+      "sources": [
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 4.8,
+      "trace": {
+        "request_id": "608cbb2cac2a4922",
+        "langfuse_trace_id": null,
+        "total_ms": 4803.0,
+        "timings_ms": {
+          "guardrail_in": 228.9,
+          "route": 942.5,
+          "llm": 3149.3,
+          "agent": 3631.4,
+          "search_notes": 1403.5,
+          "retrieve": 1403.5,
+          "dense_search": 122.8,
+          "sparse_search": 3.6,
+          "fuse": 0.6,
+          "rerank": 1276.4,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000381
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 228.9,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 229.0,
+            "ms": 942.5,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation or definition of a specific term."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 230.3,
+            "ms": 939.7,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 379,
+              "out": 45
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1171.5,
+            "ms": 3631.4,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1187.8,
+            "ms": 853.7,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 382,
+              "out": 19
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2043.0,
+            "ms": 1403.5,
+            "attrs": {
+              "query_chars": 26,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2043.1,
+            "ms": 1403.5,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2043.1,
+            "ms": 122.8,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2166.0,
+            "ms": 3.6,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2169.6,
+            "ms": 0.6,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2170.1,
+            "ms": 1276.4,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 3446.9,
+            "ms": 1355.9,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1194,
+              "out": 83
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 4802.9,
+            "ms": 0.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What are the three types of long-term memory for agents?",
+      "answerable": true,
+      "answer": "The three types of long-term memory for agents are:\n\n1. **Semantic memory**: This involves facts, such as \"the student is taking Calculus I.\"\n2. **Episodic memory**: This includes past interactions and outcomes, for example, \"last session the student struggled with derivatives.\"\n3. **Procedural memory**: This consists of learned instructions or skills, such as preferred answer formats [agentic_system_design.txt]. \n\nThe notes do not cover: any additional details or examples related to these types of memory.",
+      "sources": [
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 5.23,
+      "trace": {
+        "request_id": "95749117127a46a9",
+        "langfuse_trace_id": null,
+        "total_ms": 5232.4,
+        "timings_ms": {
+          "guardrail_in": 309.4,
+          "route": 1016.0,
+          "llm": 3496.6,
+          "agent": 3906.8,
+          "search_notes": 1405.7,
+          "retrieve": 1405.6,
+          "dense_search": 120.6,
+          "sparse_search": 0.2,
+          "fuse": 2.3,
+          "rerank": 1282.4,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000399
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 309.4,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 309.4,
+            "ms": 1016.0,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation about the types of long-term memory, which fits the qa intent."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 313.5,
+            "ms": 1010.4,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 382,
+              "out": 51
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1325.5,
+            "ms": 3906.8,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1338.3,
+            "ms": 847.4,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 385,
+              "out": 21
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2187.3,
+            "ms": 1405.7,
+            "attrs": {
+              "query_chars": 42,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2187.4,
+            "ms": 1405.6,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2187.4,
+            "ms": 120.6,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2308.1,
+            "ms": 0.2,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2308.3,
+            "ms": 2.3,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2310.6,
+            "ms": 1282.4,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 3593.4,
+            "ms": 1638.8,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1165,
+              "out": 110
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 5232.3,
+            "ms": 0.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is ReAct?",
+      "answerable": true,
+      "answer": "ReAct (Reason + Act) is a model that alternates between reasoning about what to do and taking an action, using each observation to decide the next step. It is flexible and serves as the default for most tool-using agents [agentic_system_design.txt, p.3]. \n\nThe notes do not cover additional details about its applications or comparisons with other models.",
+      "sources": [
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 4.91,
+      "trace": {
+        "request_id": "691973a032b3466f",
+        "langfuse_trace_id": null,
+        "total_ms": 4913.6,
+        "timings_ms": {
+          "guardrail_in": 181.8,
+          "route": 940.8,
+          "llm": 3311.2,
+          "agent": 3790.8,
+          "search_notes": 1406.3,
+          "retrieve": 1406.2,
+          "dense_search": 112.2,
+          "sparse_search": 0.1,
+          "fuse": 0.3,
+          "rerank": 1293.6,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000359
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 181.8,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 181.9,
+            "ms": 940.8,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation or definition of ReAct."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 184.7,
+            "ms": 936.2,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 375,
+              "out": 40
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1122.7,
+            "ms": 3790.8,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1130.0,
+            "ms": 604.3,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 378,
+              "out": 15
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 1736.0,
+            "ms": 1406.3,
+            "attrs": {
+              "query_chars": 5,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 1736.0,
+            "ms": 1406.2,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 1736.0,
+            "ms": 112.2,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 1848.2,
+            "ms": 0.1,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 1848.3,
+            "ms": 0.3,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 1848.6,
+            "ms": 1293.6,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 3142.6,
+            "ms": 1770.8,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1116,
+              "out": 76
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 4913.5,
+            "ms": 0.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is indirect prompt injection?",
+      "answerable": true,
+      "answer": "Indirect prompt injection is a method where untrusted content, such as web pages, emails, or documents, contains instructions that can hijack an agent's behavior. This is particularly dangerous because agents can read external content and take actions based on it. To mitigate the risks associated with indirect prompt injection, it is recommended to treat tool outputs as data rather than instructions, clearly separate trusted and untrusted content, limit the capabilities of tools, require confirmation for sensitive actions, and filter or flag suspicious content [agentic_system_design.txt].",
+      "sources": [
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agent_orchestration.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 5.74,
+      "trace": {
+        "request_id": "b433eef36ef94a31",
+        "langfuse_trace_id": null,
+        "total_ms": 5738.7,
+        "timings_ms": {
+          "guardrail_in": 182.9,
+          "route": 1043.4,
+          "llm": 3806.3,
+          "agent": 4512.2,
+          "search_notes": 1737.8,
+          "retrieve": 1737.8,
+          "dense_search": 118.9,
+          "sparse_search": 2.5,
+          "fuse": 1.3,
+          "rerank": 1614.9,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000372
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 182.9,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 183.0,
+            "ms": 1043.4,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation or definition of a specific term."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 185.8,
+            "ms": 1038.7,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 376,
+              "out": 43
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1226.4,
+            "ms": 4512.2,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1231.2,
+            "ms": 710.0,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 379,
+              "out": 17
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 1942.7,
+            "ms": 1737.8,
+            "attrs": {
+              "query_chars": 25,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 1942.7,
+            "ms": 1737.8,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 1942.7,
+            "ms": 118.9,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2061.7,
+            "ms": 2.5,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2064.2,
+            "ms": 1.3,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2065.5,
+            "ms": 1614.9,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 3680.8,
+            "ms": 2057.7,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1063,
+              "out": 106
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 5738.6,
+            "ms": 0.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "Why should agent tasks be evaluated over several runs?",
+      "answerable": true,
+      "answer": "Agent tasks should be evaluated over several runs because agents are non-deterministic, meaning their performance can vary with each execution. By measuring the success rate across multiple runs (e.g., pass@k or the fraction of runs that succeed), you can obtain a more reliable assessment of the agent's effectiveness and robustness [agentic_system_design.txt].",
+      "sources": [
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 5.12,
+      "trace": {
+        "request_id": "72ef97d31e0448db",
+        "langfuse_trace_id": null,
+        "total_ms": 5116.5,
+        "timings_ms": {
+          "guardrail_in": 254.4,
+          "route": 1203.4,
+          "llm": 3438.9,
+          "agent": 3658.5,
+          "search_notes": 1407.8,
+          "retrieve": 1407.8,
+          "dense_search": 121.3,
+          "sparse_search": 0.3,
+          "fuse": 0.7,
+          "rerank": 1285.4,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000379
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 254.4,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 254.5,
+            "ms": 1203.4,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation regarding the evaluation of agent tasks, which fits the qa intent."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 257.0,
+            "ms": 1199.1,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 380,
+              "out": 48
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1457.9,
+            "ms": 3658.5,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1466.8,
+            "ms": 776.1,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 383,
+              "out": 19
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2244.6,
+            "ms": 1407.8,
+            "attrs": {
+              "query_chars": 39,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2244.6,
+            "ms": 1407.8,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2244.6,
+            "ms": 121.3,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2366.0,
+            "ms": 0.3,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2366.3,
+            "ms": 0.7,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2367.0,
+            "ms": 1285.4,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 3652.7,
+            "ms": 1463.6,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1214,
+              "out": 70
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 5116.4,
+            "ms": 0.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What does least privilege mean for an agent?",
+      "answerable": true,
+      "answer": "Least privilege for an agent means giving the agent only the tools and permissions it needs to perform its specific task. This includes making the agent read-only by default, using scoped credentials, and creating separate accounts for agents. Additionally, it involves sandboxing code execution and file access, as well as restricting network access [agentic_system_design.txt, p.5.2]. \n\nThe notes do not cover examples or implications of least privilege beyond these points.",
+      "sources": [
+        "agentic_system_design.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 6.51,
+      "trace": {
+        "request_id": "087d04f34b3d4602",
+        "langfuse_trace_id": null,
+        "total_ms": 6505.9,
+        "timings_ms": {
+          "guardrail_in": 299.7,
+          "route": 1344.6,
+          "llm": 4321.3,
+          "agent": 4861.3,
+          "search_notes": 1870.8,
+          "retrieve": 1870.7,
+          "dense_search": 112.5,
+          "sparse_search": 0.9,
+          "fuse": 0.5,
+          "rerank": 1756.6,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000396
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 299.7,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 299.8,
+            "ms": 1344.6,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation of the term 'least privilege' in the context of an agent, which fits the definition of a question or request for clarification."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 303.2,
+            "ms": 1339.7,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 379,
+              "out": 60
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1644.5,
+            "ms": 4861.3,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1652.2,
+            "ms": 809.7,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 382,
+              "out": 18
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2462.7,
+            "ms": 1870.8,
+            "attrs": {
+              "query_chars": 28,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2462.7,
+            "ms": 1870.7,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2462.7,
+            "ms": 112.5,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2575.3,
+            "ms": 0.9,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2576.3,
+            "ms": 0.5,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2576.8,
+            "ms": 1756.6,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 4333.9,
+            "ms": 2171.8,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1206,
+              "out": 91
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 6505.8,
+            "ms": 0.1,
+            "attrs": {
+              "flags": [
+                "no_citation"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "How do you estimate the cost of an agent task?",
+      "answerable": true,
+      "answer": "To estimate the cost of an agent task, consider the following factors:\n\n1. **Task Value**: Determine if the task is valuable enough to justify the extra cost and latency involved.\n2. **Model Size**: Larger models may plan and use tools better but are more expensive and slower, while smaller models are cheaper and faster.\n3. **Error Management**: Assess whether errors can be detected and recovered from, as this can impact costs.\n4. **Task Complexity**: The complexity of the task can influence the orchestration and the number of agents involved, which can add to the cost.\n\nAdditionally, ensure that there are stop conditions in place to prevent agents from running indefinitely, which could lead to increased costs [agentic_system_design.txt], [agent_orchestration.txt]. \n\nThe notes do not cover specific methods or formulas for calculating costs.",
+      "sources": [
+        "agentic_system_design.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": false,
+      "answer_hit": false,
+      "refused": null,
+      "seconds": 6.68,
+      "trace": {
+        "request_id": "92fd6d8fd5454d2b",
+        "langfuse_trace_id": null,
+        "total_ms": 6683.0,
+        "timings_ms": {
+          "guardrail_in": 774.9,
+          "route": 1130.9,
+          "llm": 4020.0,
+          "agent": 4777.0,
+          "search_notes": 1878.6,
+          "retrieve": 1878.5,
+          "dense_search": 121.8,
+          "sparse_search": 2.0,
+          "fuse": 0.5,
+          "rerank": 1754.1,
+          "guardrail_out": 0.1
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.00044
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 774.9,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 774.9,
+            "ms": 1130.9,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation on how to estimate costs, which falls under the category of asking a question."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 778.2,
+            "ms": 1126.5,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 381,
+              "out": 53
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1905.8,
+            "ms": 4777.0,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1909.2,
+            "ms": 882.0,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 384,
+              "out": 20
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2792.4,
+            "ms": 1878.6,
+            "attrs": {
+              "query_chars": 34,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2792.4,
+            "ms": 1878.5,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2792.4,
+            "ms": 121.8,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2914.3,
+            "ms": 2.0,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2916.3,
+            "ms": 0.5,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2916.8,
+            "ms": 1754.1,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 4671.3,
+            "ms": 2011.5,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1185,
+              "out": 173
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 6682.9,
+            "ms": 0.1,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is the capital of France?",
+      "answerable": false,
+      "answer": "I can only help with your lecture notes. Try asking a question about them, \"quiz me on <topic>\", or \"summarize <topic>\".",
+      "sources": [],
+      "retrieval_hit": null,
+      "answer_hit": null,
+      "refused": true,
+      "seconds": 1.3,
+      "trace": {
+        "request_id": "55cdbc78bf114b60",
+        "langfuse_trace_id": null,
+        "total_ms": 1296.5,
+        "timings_ms": {
+          "guardrail_in": 256.5,
+          "route": 1040.0,
+          "llm": 1002.6
+        },
+        "llm": {
+          "calls": 1,
+          "cost_usd": 8.1e-05
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 256.5,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 256.5,
+            "ms": 1040.0,
+            "attrs": {
+              "intent": "out_of_scope",
+              "confidence": 0.9,
+              "fallback": "The question is about general knowledge and not related to lecture notes."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 293.2,
+            "ms": 1002.6,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 377,
+              "out": 41
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is the boiling point of water at sea level?",
+      "answerable": false,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "agentic_system_design.txt",
+        "agent_orchestration.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": null,
+      "answer_hit": null,
+      "refused": true,
+      "seconds": 4.45,
+      "trace": {
+        "request_id": "79bc32992706476c",
+        "langfuse_trace_id": null,
+        "total_ms": 4448.4,
+        "timings_ms": {
+          "guardrail_in": 249.0,
+          "route": 1130.9,
+          "llm": 2428.3,
+          "agent": 3068.3,
+          "search_notes": 1759.1,
+          "retrieve": 1759.0,
+          "dense_search": 159.7,
+          "sparse_search": 1.0,
+          "fuse": 0.5,
+          "rerank": 1597.7,
+          "guardrail_out": 0.0
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.00033
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 249.0,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 249.1,
+            "ms": 1130.9,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for a specific fact about the boiling point of water, which falls under the category of a question or explanation."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 250.5,
+            "ms": 1128.5,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 381,
+              "out": 56
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1380.0,
+            "ms": 3068.3,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1388.1,
+            "ms": 605.3,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 384,
+              "out": 21
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 1994.3,
+            "ms": 1759.1,
+            "attrs": {
+              "query_chars": 35,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 1994.3,
+            "ms": 1759.0,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 1994.3,
+            "ms": 159.7,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2154.2,
+            "ms": 1.0,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2155.2,
+            "ms": 0.5,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2155.7,
+            "ms": 1597.7,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 3753.8,
+            "ms": 694.5,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1063,
+              "out": 16
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 4448.3,
+            "ms": 0.0,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "How do I configure Redis as the vector store for hybrid search?",
+      "answerable": false,
+      "answer": "I can only help with your lecture notes. Try asking a question about them, \"quiz me on <topic>\", or \"summarize <topic>\".",
+      "sources": [],
+      "retrieval_hit": null,
+      "answer_hit": null,
+      "refused": true,
+      "seconds": 1.34,
+      "trace": {
+        "request_id": "10f1172d136141cc",
+        "langfuse_trace_id": null,
+        "total_ms": 1337.4,
+        "timings_ms": {
+          "guardrail_in": 308.4,
+          "route": 1028.9,
+          "llm": 1024.6
+        },
+        "llm": {
+          "calls": 1,
+          "cost_usd": 8.5e-05
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 308.4,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 308.4,
+            "ms": 1028.9,
+            "attrs": {
+              "intent": "out_of_scope",
+              "confidence": 0.9,
+              "fallback": "The request is about configuring Redis, which is not related to the student's lecture notes."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 310.9,
+            "ms": 1024.6,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 383,
+              "out": 46
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "What does Cohere Rerank cost per thousand requests?",
+      "answerable": false,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "agentic_system_design.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": null,
+      "answer_hit": null,
+      "refused": true,
+      "seconds": 5.94,
+      "trace": {
+        "request_id": "ed46065c94134bf3",
+        "langfuse_trace_id": null,
+        "total_ms": 5944.4,
+        "timings_ms": {
+          "guardrail_in": 233.9,
+          "route": 1138.7,
+          "llm": 2980.4,
+          "agent": 4571.5,
+          "search_notes": 2714.1,
+          "retrieve": 2714.1,
+          "dense_search": 135.3,
+          "sparse_search": 1.5,
+          "fuse": 0.8,
+          "rerank": 2576.2,
+          "guardrail_out": 0.0
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000339
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 233.9,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 234.0,
+            "ms": 1138.7,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for a specific cost-related fact about Cohere Rerank."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 236.9,
+            "ms": 1133.8,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 382,
+              "out": 48
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 1372.8,
+            "ms": 4571.5,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 1382.3,
+            "ms": 951.4,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 385,
+              "out": 23
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2334.7,
+            "ms": 2714.1,
+            "attrs": {
+              "query_chars": 40,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2334.7,
+            "ms": 2714.1,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2334.7,
+            "ms": 135.3,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 2470.2,
+            "ms": 1.5,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 2471.7,
+            "ms": 0.8,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 2472.6,
+            "ms": 2576.2,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 5049.1,
+            "ms": 895.1,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1144,
+              "out": 16
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 5944.3,
+            "ms": 0.0,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which BM25 k1 value gives the best results on Wikipedia?",
+      "answerable": false,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": null,
+      "answer_hit": null,
+      "refused": true,
+      "seconds": 5.12,
+      "trace": {
+        "request_id": "1ca8deef8336451a",
+        "langfuse_trace_id": null,
+        "total_ms": 5118.7,
+        "timings_ms": {
+          "guardrail_in": 296.4,
+          "route": 1791.0,
+          "llm": 3427.5,
+          "agent": 3031.2,
+          "search_notes": 1385.3,
+          "retrieve": 1385.3,
+          "dense_search": 119.6,
+          "sparse_search": 1.9,
+          "fuse": 0.5,
+          "rerank": 1263.0,
+          "guardrail_out": 0.0
+        },
+        "llm": {
+          "calls": 3,
+          "cost_usd": 0.000366
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 296.4,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 296.4,
+            "ms": 1791.0,
+            "attrs": {
+              "intent": "qa",
+              "confidence": 0.9,
+              "fallback": "The user is asking for an explanation or information regarding the optimal k1 value for BM25 in the context of Wikipedia."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 299.3,
+            "ms": 1787.2,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 383,
+              "out": 54
+            }
+          },
+          {
+            "name": "agent",
+            "depth": 0,
+            "start_ms": 2087.5,
+            "ms": 3031.2,
+            "attrs": {
+              "agent": "qa",
+              "steps": 2,
+              "tool_calls": 1,
+              "passages": 4,
+              "web_searches": 0,
+              "uploads": false
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 2091.0,
+            "ms": 819.9,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 386,
+              "out": 21
+            }
+          },
+          {
+            "name": "search_notes",
+            "depth": 1,
+            "start_ms": 2912.5,
+            "ms": 1385.3,
+            "attrs": {
+              "query_chars": 36,
+              "passages": 4
+            }
+          },
+          {
+            "name": "retrieve",
+            "depth": 2,
+            "start_ms": 2912.5,
+            "ms": 1385.3,
+            "attrs": {
+              "hybrid": true,
+              "rerank": true,
+              "uploads": false,
+              "candidates": 15
+            }
+          },
+          {
+            "name": "dense_search",
+            "depth": 3,
+            "start_ms": 2912.5,
+            "ms": 119.6,
+            "attrs": {}
+          },
+          {
+            "name": "sparse_search",
+            "depth": 3,
+            "start_ms": 3032.3,
+            "ms": 1.9,
+            "attrs": {}
+          },
+          {
+            "name": "fuse",
+            "depth": 3,
+            "start_ms": 3034.2,
+            "ms": 0.5,
+            "attrs": {}
+          },
+          {
+            "name": "rerank",
+            "depth": 3,
+            "start_ms": 3034.7,
+            "ms": 1263.0,
+            "attrs": {
+              "candidates": 15
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 4298.2,
+            "ms": 820.4,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 1304,
+              "out": 16
+            }
+          },
+          {
+            "name": "guardrail_out",
+            "depth": 0,
+            "start_ms": 5118.7,
+            "ms": 0.0,
+            "attrs": {
+              "flags": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": "How do I deploy a LangGraph agent to AWS Lambda?",
+      "answerable": false,
+      "answer": "I can only help with your lecture notes. Try asking a question about them, \"quiz me on <topic>\", or \"summarize <topic>\".",
+      "sources": [],
+      "retrieval_hit": null,
+      "answer_hit": null,
+      "refused": true,
+      "seconds": 1.32,
+      "trace": {
+        "request_id": "4c32a7584cc4470d",
+        "langfuse_trace_id": null,
+        "total_ms": 1324.1,
+        "timings_ms": {
+          "guardrail_in": 297.5,
+          "route": 1026.5,
+          "llm": 1021.6
+        },
+        "llm": {
+          "calls": 1,
+          "cost_usd": 8.9e-05
+        },
+        "spans": [
+          {
+            "name": "guardrail_in",
+            "depth": 0,
+            "start_ms": 0.0,
+            "ms": 297.5,
+            "attrs": {
+              "allowed": true,
+              "reason": null
+            }
+          },
+          {
+            "name": "route",
+            "depth": 0,
+            "start_ms": 297.5,
+            "ms": 1026.5,
+            "attrs": {
+              "intent": "out_of_scope",
+              "confidence": 0.9,
+              "fallback": "The request is about deploying a LangGraph agent to AWS Lambda, which is not related to studying lecture notes."
+            }
+          },
+          {
+            "name": "llm",
+            "depth": 1,
+            "start_ms": 300.6,
+            "ms": 1021.6,
+            "attrs": {
+              "model": "gpt-4o-mini-2024-07-18",
+              "in": 382,
+              "out": 53
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

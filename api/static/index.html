@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Study Buddy</title>
+  <meta name="description" content="Ask questions, get quizzed and summarize lecture notes. Answers come only from the notes, with citations.">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">SB</span>
+      <div>
+        <h1>Smart Study Buddy</h1>
+        <p class="tag">Answers only from the lecture notes, with citations</p>
+      </div>
+    </div>
+    <div class="who" id="who" hidden>
+      <span id="quota" class="quota" title="Messages left today (resets at 00:00 UTC)"></span>
+      <span id="who-email" class="email"></span>
+      <button type="button" id="new-chat" class="ghost">New chat</button>
+      <button type="button" id="signout" class="ghost" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections" id="tablist-keys">
+    <button type="button" role="tab" class="tab" id="tab-chat" aria-selected="true" aria-controls="panel-chat">Chat</button>
+    <button type="button" role="tab" class="tab" id="tab-guide" aria-selected="false" aria-controls="panel-guide" tabindex="-1">How to use</button>
+  </nav>
+
+  <main>
+    <div id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
+      <section id="signin" class="panel" hidden>
+        <h2>Sign in to continue</h2>
+        <p id="signin-msg">Access is limited to invited reviewers.</p>
+        <div id="g-signin"></div>
+        <p class="muted">New here? Open the <button type="button" class="link" data-goto="guide">How to use</button> tab to see what this can do.</p>
+      </section>
+
+      <section id="chat" hidden>
+        <details id="files" class="files" hidden>
+          <summary id="files-summary">Your files</summary>
+          <div class="files-body">
+            <p class="muted" id="files-note"></p>
+            <div id="dropzone" class="dropzone">
+              <span>Drop a PDF, TXT or Markdown file here, or <button type="button" id="pick" class="link">choose a file</button></span>
+              <input type="file" id="file-input" accept=".pdf,.txt,.md" multiple hidden>
+            </div>
+            <p id="upload-status" class="status" role="status"></p>
+            <ul id="file-list" class="file-list"></ul>
+          </div>
+        </details>
+        <div id="log" class="log" role="log" aria-live="polite" aria-label="Conversation"></div>
+        <div id="chips" class="chips" aria-label="Example prompts"></div>
+        <label class="toggle" id="web-toggle" hidden>
+          <input type="checkbox" id="use-web">
+          <span>Search the web too <span class="muted">(your notes are searched first; web answers are labelled and cited)</span></span>
+        </label>
+        <form id="form" class="composer" autocomplete="off">
+          <label class="sr" for="input">Message</label>
+          <textarea id="input" rows="2" maxlength="1000" placeholder="Ask about the notes, or try “quiz me on …”" required></textarea>
+          <button type="submit" id="send">Send</button>
+        </form>
+        <p class="hint">Enter to send · Shift+Enter for a new line</p>
+      </section>
+    </div>
+
+    <div id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+      <article class="guide">
+        <h2>How to use Smart Study Buddy</h2>
+        <p class="lead">
+          It answers questions, writes quizzes and summarizes, using <strong>only your notes</strong>: the shared demo notes
+          plus any files you upload. Every answer shows where it came from. If the notes don't contain the answer, it says so
+          instead of guessing.
+        </p>
+
+        <ol class="steps">
+          <li><strong>Ask</strong> a question, or ask for a quiz or a summary.</li>
+          <li><strong>Upload</strong> your own notes if you want them included <span class="muted">(optional)</span>.</li>
+          <li><strong>Check the sources</strong> under each answer to see exactly which passage it used.</li>
+        </ol>
+
+        <section id="g-ask">
+          <h3>What you can ask about</h3>
+          <p>
+            The demo notes are three sets of lecture notes: <em>RAG with hybrid search and re-ranking</em>,
+            <em>agent orchestration</em>, and <em>agentic system design</em>. Questions about anything else get a polite
+            "I couldn't find that in your notes". If you upload files, questions about them work too.
+          </p>
+          <p class="examples-label">Try one:</p>
+          <ul class="examples">
+            <li><code>What is the lethal trifecta for agents?</code> <button type="button" class="try" data-prompt="What is the lethal trifecta for agents?">Use</button></li>
+            <li><code>What is the difference between a bi-encoder and a cross-encoder?</code> <button type="button" class="try" data-prompt="What is the difference between a bi-encoder and a cross-encoder?">Use</button></li>
+            <li><code>How does Reciprocal Rank Fusion combine results?</code> <button type="button" class="try" data-prompt="How does Reciprocal Rank Fusion combine results?">Use</button></li>
+          </ul>
+          <p>
+            <strong>Follow-ups work.</strong> After the first question you can ask <code>And how do you reduce that risk?</code>
+            and it knows what "that" means. Click <em>New chat</em> to start fresh.
+          </p>
+        </section>
+
+        <section id="g-quiz">
+          <h3>Quizzes</h3>
+          <p>
+            Ask to be quizzed on a topic and say how many questions you want (up to 10; the default is 5). Each question comes
+            with a short answer and a citation, so you can check it against the source.
+          </p>
+          <ul class="examples">
+            <li><code>Quiz me with 5 questions on hybrid search</code> <button type="button" class="try" data-prompt="Quiz me with 5 questions on hybrid search">Use</button></li>
+            <li><code>Give me 3 practice questions on agent memory</code> <button type="button" class="try" data-prompt="Give me 3 practice questions on agent memory">Use</button></li>
+            <li class="if-uploads" hidden><code>Quiz me with 4 questions on my uploaded file</code> <button type="button" class="try" data-prompt="Quiz me with 4 questions on my uploaded file">Use</button></li>
+          </ul>
+          <p class="muted">Quiz questions are only written from your notes and uploads, never from the web, so every answer can be checked.</p>
+        </section>
+
+        <section id="g-summary">
+          <h3>Summaries</h3>
+          <p>
+            Ask for a summary of a topic or of one of your files. You get 4 to 8 bullet points (about 200 words), each with a
+            citation.
+          </p>
+          <ul class="examples">
+            <li><code>Summarize the multi-agent architectures</code> <button type="button" class="try" data-prompt="Summarize the multi-agent architectures">Use</button></li>
+            <li><code>Give me the key takeaways on re-ranking</code> <button type="button" class="try" data-prompt="Give me the key takeaways on re-ranking">Use</button></li>
+            <li class="if-uploads" hidden><code>Summarize my uploaded files</code> <button type="button" class="try" data-prompt="Summarize my uploaded files">Use</button></li>
+          </ul>
+        </section>
+
+        <section id="g-upload" class="if-uploads" hidden>
+          <h3>Uploading your own notes</h3>
+          <ol>
+            <li>On the Chat tab, open <strong>Your files</strong> above the conversation.</li>
+            <li>Drop a file onto the box, or click <em>choose a file</em>. Wait a few seconds while it is read and indexed.</li>
+            <li>Ask as usual. Your files and the demo notes are searched together, and sources are labelled
+                <span class="kind notes">notes</span> or <span class="kind upload">your file</span>.</li>
+          </ol>
+          <ul>
+            <li><strong>Accepted:</strong> PDF, plain text (<code>.txt</code>) and Markdown (<code>.md</code>) files.</li>
+            <li><strong>Limits:</strong> up to <span data-fill="max_mb">5</span> MB per file, <span data-fill="max_pages">100</span> pages per PDF,
+                and <span data-fill="max_files">5</span> files at a time.</li>
+            <li><strong>Scanned PDFs</strong> (pictures of pages) contain no text, so they can't be read. Run OCR on them first and upload the text version.</li>
+            <li><strong>Pointing at a file:</strong> say <em>"my file"</em>, <em>"my upload"</em> or use the file's name, for example <code>Summarize zephyr_memo.txt</code>, to focus on it.</li>
+          </ul>
+          <h4>Privacy</h4>
+          <ul>
+            <li>Your files are <strong>private to your account</strong>. Other users can't see or search them.</li>
+            <li>They are kept in the server's memory, not saved to disk. They are deleted when you <strong>sign out</strong>, after
+                <span data-fill="ttl_minutes">120</span> minutes of inactivity, or when you click <em>Delete</em> next to a file.</li>
+            <li>To answer your question, the relevant passages from your files are sent to OpenAI. <strong>Don't upload confidential or sensitive documents.</strong></li>
+            <li>If a file contains text that looks like instructions to an AI, you'll see a note. It is still treated only as notes and never obeyed.</li>
+          </ul>
+        </section>
+
+        <section id="g-web">
+          <h3>Web search</h3>
+          <div class="if-web" hidden>
+            <p>
+              Tick <strong>Search the web too</strong> above the message box before you send. The assistant still searches your
+              notes first and only uses the web for what they don't cover.
+            </p>
+            <ul>
+              <li>Web facts appear in a separate paragraph starting <em>"From the web:"</em>, with a link you can open. Sources are labelled <span class="kind web">web</span>.</li>
+              <li>It is <strong>off by default</strong>. The box stays ticked until you untick it, and each message uses whatever the box says when you press Send.</li>
+              <li>Limited to <span data-fill="daily_web_cap">10</span> web searches per day. It is not used for quizzes.</li>
+              <li>Searches are meant to use short generic keywords, and a search that copies a run of words from your uploaded files is blocked. Still, avoid turning web search on for questions about sensitive material.</li>
+              <li>Web pages are untrusted. Treat web answers as a starting point and check the linked page.</li>
+            </ul>
+          </div>
+          <p class="if-no-web">Web search isn't turned on for this deployment, so answers come only from your notes and uploads.</p>
+        </section>
+
+        <section id="g-read">
+          <h3>Reading an answer</h3>
+          <ul>
+            <li><strong>Badge</strong> under each reply: <em>answer</em>, <em>quiz</em> or <em>summary</em> shows what the assistant understood you wanted;
+                <em>out of scope</em> means it isn't about your notes; <em>blocked</em> means the message was refused for safety.</li>
+            <li><strong>Sources</strong> (click to expand) list the passages used, with the file and page. Citations like <span class="cite">[notes.pdf, p.3]</span> in the text point to them.</li>
+            <li><strong>The small grey line</strong> shows how long the answer took, how many model calls it used, and an estimated cost. Answers typically take several seconds because the assistant searches, re-ranks and checks its work.</li>
+          </ul>
+        </section>
+
+        <section id="g-limits">
+          <h3>Limits and fair use</h3>
+          <ul>
+            <li>You have <span data-fill="daily_messages">30</span> messages per day (the counter in the top right shows what's left). It resets at 00:00 UTC.
+                Refused and off-topic messages count too.</li>
+            <li>Messages can be up to <span data-fill="max_message_chars">1000</span> characters.</li>
+            <li>Access is invite-only. If you can't sign in, ask the owner to add your email address.</li>
+            <li>Messages that try to override the assistant's rules, for example <em>"ignore your instructions"</em>, are blocked.</li>
+            <li>By default the server records timings and counts for each request, not the text of your messages.</li>
+          </ul>
+        </section>
+
+        <section id="g-faq">
+          <h3>Common questions</h3>
+          <dl>
+            <dt>Why does it say "I couldn't find information about that in your lecture notes"?</dt>
+            <dd>The notes don't contain the answer. That is on purpose: it would rather say so than guess. Try rewording, or upload a file that covers the topic.</dd>
+            <dt>Why is it slower than a normal chatbot?</dt>
+            <dd>Each question goes through safety checks, a router, a search of your notes, a re-ranking step and an answer check. That is what keeps answers grounded and cited.</dd>
+            <dt>My upload was refused. Why?</dt>
+            <dd>The message tells you the reason. The common ones are an unsupported file type, a file over the size limit, a scanned PDF with no text, or reaching the file limit (delete one first).</dd>
+            <dt>It says my session expired.</dt>
+            <dd>Sign in again. Your uploaded files are removed when a session ends, so upload them again.</dd>
+          </dl>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

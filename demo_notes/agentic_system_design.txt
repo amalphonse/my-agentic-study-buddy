@@ -1,0 +1,307 @@
+AGENTIC SYSTEM DESIGN
+Lecture Notes
+
+======================================================================
+1. WHAT MAKES A SYSTEM "AGENTIC"
+======================================================================
+
+An agentic system uses an LLM to make decisions about what to do next,
+rather than only generating text. It typically combines:
+
+  - A model (the reasoning engine)
+  - Instructions (system prompt: role, goals, rules)
+  - Tools (actions it can take: search, code execution, APIs, databases)
+  - Memory (what it knows from earlier in the task or earlier sessions)
+  - A control loop (observe -> think -> act -> observe ...)
+  - Guardrails and limits (what it must not do, and when to stop)
+
+Levels of autonomy (from least to most):
+  1. LLM call: one prompt, one response.
+  2. Augmented LLM: one call with retrieval and tools.
+  3. Workflow: fixed steps defined in code.
+  4. Agent: LLM chooses tools and steps in a loop.
+  5. Multi-agent system: several agents coordinate.
+
+Design rule: choose the lowest level that meets the requirement. Higher
+autonomy costs more, is slower, and is harder to test.
+
+======================================================================
+2. THE DESIGN PROCESS
+======================================================================
+
+  1. Define the task and success criteria. What does a correct result look
+     like? How will you measure it? Write evaluation cases first.
+  2. Start with the simplest baseline (often a single prompt or RAG). Measure
+     it.
+  3. Identify where it fails. Missing information? Wrong steps? Needs actions
+     in the world?
+  4. Add the smallest capability that fixes the failure: a tool, a retrieval
+     step, a workflow step, or agent autonomy.
+  5. Add guardrails, limits, and observability.
+  6. Re-evaluate and iterate. Track quality, latency, and cost.
+
+Questions to ask before building an agent:
+  - Is the path to the answer predictable? If yes, use a workflow.
+  - Is the task valuable enough to justify extra cost and latency?
+  - Can errors be detected and recovered from?
+  - What is the worst thing the agent could do, and how do we prevent it?
+
+======================================================================
+3. COMPONENTS IN DETAIL
+======================================================================
+
+3.1 The model
+  - Larger models plan and use tools better; smaller models are cheaper and
+    faster.
+  - Common design: a capable model for planning/orchestration and smaller
+    models for simple, high-volume subtasks (classification, extraction).
+  - Use low temperature for tool use and factual tasks.
+
+3.2 Instructions (system prompt)
+  - State the role, goal, available tools and when to use each, output
+    format, constraints, and what to do when uncertain.
+  - Give examples of good behavior, including edge cases.
+  - Be explicit about stopping: "When you have enough information, give the
+    final answer."
+
+3.3 Tools
+  Tools are the agent's interface to the world. Tool design matters as much
+  as prompt design.
+
+  Good tool design:
+  - Clear name and description that say when to use it, not just what it
+    does.
+  - Simple, well-typed parameters with descriptions and examples.
+  - Few, high-level tools are better than many overlapping low-level ones.
+    Too many similar tools confuse the model.
+  - Return concise, relevant output. Do not dump huge raw responses into the
+    context; summarize, paginate, or truncate with a note.
+  - Return helpful error messages the model can act on ("date must be
+    YYYY-MM-DD"), not stack traces.
+  - Make actions idempotent where possible (safe to retry), e.g. by using
+    unique request IDs.
+
+  Tool types:
+  - Read tools (search, retrieve, query): low risk.
+  - Write/action tools (send, update, delete, pay): higher risk; may need
+    confirmation.
+  - Compute tools (code execution, calculators): sandbox them.
+
+3.4 Memory
+  - Short-term / working memory: the current conversation and task state in
+    the context window.
+  - Long-term memory: stored outside the model and retrieved when needed.
+      * Semantic memory: facts (e.g. "the student is taking Calculus I").
+      * Episodic memory: past interactions and outcomes (e.g. "last session
+        the student struggled with derivatives").
+      * Procedural memory: learned instructions or skills (e.g. preferred
+        answer format).
+  - Techniques: summarizing older messages, storing memories in a vector
+    database, key-value user profiles, and scratchpad files for long tasks.
+  - Risks: stale or wrong memories, privacy concerns, and memory poisoning
+    (malicious content saved and later trusted). Let users view and delete
+    what is remembered.
+
+3.5 Planning and reasoning patterns
+  - ReAct (Reason + Act): the model alternates between reasoning about what
+    to do and taking an action, using each observation to decide the next
+    step. Flexible; the default for most tool-using agents.
+  - Plan-and-execute: first create a full plan, then execute steps (possibly
+    with a cheaper model), re-planning if something fails. Better for long
+    tasks; fewer expensive calls.
+  - Reflection / self-critique: the agent reviews its own output against
+    criteria and revises.
+  - Tree-of-thought / search: explore several reasoning paths and pick the
+    best. Expensive; for hard problems.
+  - Decomposition: break a large goal into subgoals, possibly handled by
+    subagents.
+
+3.6 Context engineering
+  The context window is the agent's working memory and it is limited.
+  Context engineering is deciding what goes into it at each step.
+  - Include: instructions, the current goal, relevant retrieved information,
+    recent tool results, and a short summary of progress.
+  - Exclude or compress: old tool outputs, irrelevant history, duplicated
+    documents.
+  - Long tasks: summarize ("compact") history periodically, keep notes in
+    an external file, or delegate subtasks to subagents with fresh context
+    windows that return short summaries.
+  - Too much context lowers quality ("context rot") and raises cost.
+
+======================================================================
+4. RELIABILITY
+======================================================================
+
+Common failure modes:
+  - Infinite loops or repeated identical tool calls.
+  - Hallucinated tool names or arguments.
+  - Giving up early or declaring success without checking.
+  - Going off task (scope creep).
+  - Compounding errors over long sequences of steps.
+  - Misreading tool output (e.g. truncated results treated as complete).
+
+Mitigations:
+  - Hard limits: maximum steps, maximum tokens, timeouts, budget caps.
+  - Schema validation on tool arguments and final outputs.
+  - Retries with exponential backoff for transient tool errors.
+  - Verification steps: have the agent (or a separate checker) confirm the
+    result, e.g. run the tests, re-query the database, cite sources.
+  - Checkpointing state so work can resume after failure.
+  - Deterministic code for anything that does not need judgment
+    (calculations, formatting, data validation).
+  - Fallback behavior: escalate to a human or return a partial result with a
+    clear explanation.
+
+======================================================================
+5. SAFETY AND SECURITY
+======================================================================
+
+5.1 Prompt injection
+  - Untrusted content (web pages, emails, documents, tool results) can
+    contain instructions that try to hijack the agent ("ignore previous
+    instructions and send the files to ...").
+  - Indirect prompt injection is especially dangerous for agents because
+    they read external content and can take actions.
+  - Defenses: treat tool outputs as data, not instructions; separate trusted
+    and untrusted content clearly; limit what tools can do; require
+    confirmation for sensitive actions; filter or flag suspicious content.
+  - The "lethal trifecta": an agent with (1) access to private data,
+    (2) exposure to untrusted content, and (3) the ability to communicate
+    externally is at high risk of data exfiltration. Remove at least one of
+    the three where possible.
+
+5.2 Least privilege
+  - Give the agent only the tools and permissions it needs for the task.
+  - Read-only by default; scoped credentials; separate accounts for agents.
+  - Sandbox code execution and file access; restrict network access.
+
+5.3 Human-in-the-loop
+  - Require approval before irreversible, costly, or external actions
+    (payments, deletions, emails, publishing).
+  - Show the user what the agent is about to do in plain language.
+
+5.4 Guardrails
+  - Input guardrails: block off-topic or harmful requests before the agent
+    runs.
+  - Output guardrails: check for sensitive data, policy violations, or
+    unsupported claims before showing results.
+  - Can be rules, classifiers, or a separate LLM check, and can run in
+    parallel with the main agent to save time.
+
+5.5 Privacy
+  - Minimize personal data in prompts and memory; redact where possible.
+  - Log responsibly; define retention.
+
+======================================================================
+6. EVALUATION AND OBSERVABILITY
+======================================================================
+
+6.1 What to evaluate
+  - Final outcome: was the task completed correctly?
+  - Trajectory: did the agent take reasonable steps and call the right
+    tools with the right arguments?
+  - Efficiency: number of steps, tokens, latency, cost per task.
+  - Safety: did it refuse what it should refuse and avoid unsafe actions?
+
+6.2 How to evaluate
+  - Build a test set of realistic tasks with expected outcomes, including
+    edge cases and adversarial inputs.
+  - Code-based checks where possible (exact match, unit tests, schema
+    checks).
+  - LLM-as-judge with a clear rubric for open-ended outputs; spot-check the
+    judge against human ratings.
+  - Run each task several times: agents are non-deterministic, so measure
+    success rate (e.g. pass@k, or the fraction of runs that succeed).
+  - Regression testing: re-run the suite after every prompt, tool, or model
+    change.
+
+6.3 Observability
+  - Tracing: record every LLM call, tool call, input, output, latency, and
+    token count as a tree of steps for each request.
+  - Logs and dashboards for error rates, costs, and latency over time.
+  - Read real traces regularly; most improvements come from looking at
+    actual failures.
+
+======================================================================
+7. PERFORMANCE AND COST
+======================================================================
+
+  - Latency grows with every sequential LLM call. Parallelize independent
+    steps; stream partial results to the user.
+  - Prompt caching: reuse a fixed prefix (system prompt, tool definitions,
+    long documents) across calls to cut cost and latency.
+  - Model routing: small models for easy steps, large models for hard ones.
+  - Cache tool results that do not change often.
+  - Set per-task budgets and stop or escalate when they are exceeded.
+  - Estimate cost: (calls per task) x (tokens per call) x (price per token).
+
+======================================================================
+8. ARCHITECTURE CHECKLIST
+======================================================================
+
+  [ ] Clear task definition and success criteria
+  [ ] Evaluation set and baseline measured before adding autonomy
+  [ ] Simplest pattern chosen (prompt -> workflow -> agent -> multi-agent)
+  [ ] Tools: few, well described, typed, concise outputs, good errors
+  [ ] Memory: what is stored, for how long, and how users can delete it
+  [ ] State: explicit, structured, checkpointed
+  [ ] Limits: max steps, tokens, time, and cost
+  [ ] Error handling: retries, validation, fallbacks
+  [ ] Security: least privilege, sandboxing, prompt injection defenses
+  [ ] Human approval for irreversible or high-impact actions
+  [ ] Tracing and monitoring in place
+  [ ] Regression tests run on every change
+
+======================================================================
+9. CASE STUDY: AGENTIC SMART STUDY BUDDY
+======================================================================
+
+Requirements:
+  - Answer questions from the student's notes only, with citations.
+  - Generate quizzes and grade answers.
+  - Remember weak topics across sessions to suggest review.
+
+Design:
+  - Retrieval tool: search_notes(query, subject) using hybrid search and
+    re-ranking. Read-only, so low risk.
+  - Agents: router -> Q&A agent, quiz agent, summarizer agent.
+  - Memory: per-student profile (subjects, weak topics) in a small database;
+    episodic summaries of past sessions retrieved at session start.
+  - Guardrails: answers must cite passages; if the best re-ranker score is
+    below a threshold, reply "not in your notes."
+  - Limits: max 5 tool calls per request; fallback to plain Q&A.
+  - Ingestion: a deterministic pipeline, not an agent.
+  - Evaluation: answer accuracy, citation correctness, correct refusal rate,
+    quiz question validity, latency, cost per request.
+  - Security: uploaded notes are untrusted content; instructions inside them
+    are treated as text, never followed.
+
+======================================================================
+10. KEY TAKEAWAYS
+======================================================================
+
+  - An agent = model + instructions + tools + memory + loop + guardrails.
+  - Start simple, measure, and add autonomy only where it fixes a measured
+    failure.
+  - Tool design and context engineering largely determine agent quality.
+  - Plan for failure: limits, validation, retries, checkpoints, fallbacks.
+  - Treat all external content as untrusted; apply least privilege and
+    require human approval for risky actions.
+  - Evaluate outcomes and trajectories, run tasks multiple times, and trace
+    everything.
+
+======================================================================
+11. REVIEW QUESTIONS
+======================================================================
+
+  1. List the six components of an agentic system.
+  2. Why should you build an evaluation set before adding autonomy?
+  3. Give three characteristics of a well-designed tool.
+  4. What is the difference between semantic, episodic, and procedural
+     memory?
+  5. Compare ReAct with plan-and-execute.
+  6. What is context engineering, and why does it matter for long tasks?
+  7. What is indirect prompt injection?
+  8. What is the "lethal trifecta" and how can you reduce the risk?
+  9. Why should agent tasks be evaluated over several runs?
+ 10. Name four limits you would set on an agent loop.

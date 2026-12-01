@@ -1,0 +1,55 @@
+# Render Blueprint: one Docker web service.
+# Secrets (marked sync: false) are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: smart-study-buddy
+    runtime: docker
+    # Memory matters: torch + the embedding model + the cross-encoder need roughly 1 GB. Start on "standard"
+    # (2 GB) and measure; "starter" (512 MB) will probably run out of memory.
+    plan: standard
+    healthCheckPath: /health
+    autoDeploy: false
+    # Usage counters (SQLite) survive restarts only on a persistent disk.
+    disk:
+      name: usage-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: AUTH_MODE
+        value: google
+      - key: APP_URL
+        sync: false          # e.g. https://smart-study-buddy.onrender.com (set after the first deploy)
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true  # Render generates a long random value
+      - key: ALLOWED_EMAILS
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: PINECONE_API_KEY
+        sync: false
+      - key: PINECONE_INDEX
+        value: my-study-buddy-notes
+      - key: TAVILY_API_KEY
+        sync: false          # optional: enables the "Search the web too" toggle
+      - key: DAILY_WEB_CAP
+        value: "10"
+      - key: DAILY_GLOBAL_WEB_CAP
+        value: "100"
+      - key: UPLOAD_TTL_MINUTES
+        value: "120"
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: LANGFUSE_HOST
+        value: https://cloud.langfuse.com
+      - key: DAILY_USER_CAP
+        value: "30"
+      - key: DAILY_GLOBAL_CAP
+        value: "300"
+      - key: DAILY_GLOBAL_BUDGET_USD
+        value: "1.00"

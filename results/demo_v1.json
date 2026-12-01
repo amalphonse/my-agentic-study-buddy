@@ -1,0 +1,557 @@
+{
+  "settings": {
+    "embeddings": "hf",
+    "llm_model": "gpt-4o-mini",
+    "router_model": "gpt-4o-mini",
+    "k": 3,
+    "chunk_size": 1000,
+    "chunk_overlap": 200,
+    "retrieval": "dense",
+    "rrf_k": 60,
+    "fused_k": 15,
+    "candidates_k": 20,
+    "reranker": "none",
+    "rerank_top_n": 4,
+    "min_rerank_score": null,
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "max_agent_steps": 3,
+    "history_turns": 6,
+    "quiz_max_questions": 10,
+    "moderation": true,
+    "pipeline": "v1"
+  },
+  "summary": {
+    "questions": 35,
+    "retrieval_hit_rate": 0.759,
+    "answer_hit_rate": 0.724,
+    "refusal_rate": 1.0,
+    "avg_seconds": 1.35
+  },
+  "results": [
+    {
+      "question": "Why can dense embeddings miss an exact-term query like an error code?",
+      "answerable": true,
+      "answer": "Dense embeddings can miss an exact-term query like an error code because they capture meaning but blur exact tokens such as error codes (\"ERR_502\"), product names, acronyms, IDs, function names (e.g. \"range()\"), and rare jargon.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 4.02,
+      "trace": null
+    },
+    {
+      "question": "What does RRF stand for?",
+      "answerable": true,
+      "answer": "RRF stands for Reciprocal Rank Fusion.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.79,
+      "trace": null
+    },
+    {
+      "question": "What value of k is commonly used in Reciprocal Rank Fusion?",
+      "answerable": true,
+      "answer": "The value of k that is commonly used in Reciprocal Rank Fusion is 60.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 0.96,
+      "trace": null
+    },
+    {
+      "question": "What do the k1 and b parameters in BM25 control?",
+      "answerable": true,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "agent_orchestration.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": false,
+      "answer_hit": false,
+      "refused": null,
+      "seconds": 2.13,
+      "trace": null
+    },
+    {
+      "question": "Which Pinecone metric is required for sparse-dense vectors?",
+      "answerable": true,
+      "answer": "The Pinecone metric required for sparse-dense vectors is the dotproduct metric.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.09,
+      "trace": null
+    },
+    {
+      "question": "What is the difference between a bi-encoder and a cross-encoder?",
+      "answerable": true,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": false,
+      "refused": null,
+      "seconds": 1.82,
+      "trace": null
+    },
+    {
+      "question": "Why is re-ranking applied only to a small candidate set?",
+      "answerable": true,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": false,
+      "answer_hit": false,
+      "refused": null,
+      "seconds": 0.94,
+      "trace": null
+    },
+    {
+      "question": "How can a re-ranker score help reduce hallucination?",
+      "answerable": true,
+      "answer": "A re-ranker score can help reduce hallucination by serving as a relevance threshold. If even the best passage scores low on the re-ranker, it is advisable to answer \"not in your notes\" instead of guessing. This approach minimizes the risk of providing inaccurate information.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.41,
+      "trace": null
+    },
+    {
+      "question": "What does MRR measure, and how is it different from recall@k?",
+      "answerable": true,
+      "answer": "MRR (Mean Reciprocal Rank) measures the average of the inverse rank of the first relevant result for a set of questions. It rewards putting the right passage near the top of the results. In contrast, recall@k measures the fraction of questions where a relevant passage is found within the top k results. While recall@k focuses on the presence of relevant passages in the top k, MRR emphasizes the rank of the first relevant passage.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.81,
+      "trace": null
+    },
+    {
+      "question": "In weighted hybrid search, what does alpha = 0 mean?",
+      "answerable": true,
+      "answer": "In weighted hybrid search, alpha = 0 means pure sparse scoring, where the score is entirely based on the sparse score and does not incorporate any contribution from the dense score.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.37,
+      "trace": null
+    },
+    {
+      "question": "What is HyDE?",
+      "answerable": true,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": false,
+      "answer_hit": false,
+      "refused": null,
+      "seconds": 1.1,
+      "trace": null
+    },
+    {
+      "question": "What is the RRF score of a document ranked 1st in one list and 4th in another, with k = 60?",
+      "answerable": true,
+      "answer": "The RRF score for a document ranked 1st in one list and 4th in another, with k = 60, can be calculated using the formula:\n\nRRF score = 1 / (k + rank)\n\nFor the document ranked 1st:\nRRF score (1st) = 1 / (60 + 1) = 1 / 61 = 0.01639\n\nFor the document ranked 4th:\nRRF score (4th) = 1 / (60 + 4) = 1 / 64 = 0.015625\n\nTo find the total RRF score, we sum these two scores:\nTotal RRF score = 0.01639 + 0.015625 = 0.032015\n\nTherefore, the RRF score of the document is approximately 0.032015.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 2.34,
+      "trace": null
+    },
+    {
+      "question": "Which kind of search is better for a query like ERR_502 or range()?",
+      "answerable": true,
+      "answer": "Sparse (BM25) search is better for queries like \"What does ERR_502 mean?\" and \"Explain the range() function.\"",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.37,
+      "trace": null
+    },
+    {
+      "question": "What typically improves when you add re-ranking on top of hybrid search?",
+      "answerable": true,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": false,
+      "answer_hit": false,
+      "refused": null,
+      "seconds": 0.75,
+      "trace": null
+    },
+    {
+      "question": "What is the difference between a workflow and an agent?",
+      "answerable": true,
+      "answer": "A workflow is defined as a process where the developer defines the steps and their order in code, with LLMs performing individual steps. It is predictable and easy to debug. In contrast, an agent is an LLM that decides which steps to take, which tools to call, and when it is done, operating in a loop. Agents are more flexible but less predictable than workflows.",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.4,
+      "trace": null
+    },
+    {
+      "question": "How is orchestrator-workers different from parallelization?",
+      "answerable": true,
+      "answer": "The orchestrator-workers model is different from parallelization in that the subtasks are not fixed in advance; the orchestrator decides them based on the input at run time. In contrast, parallelization typically involves predefined subtasks that are executed simultaneously.",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.33,
+      "trace": null
+    },
+    {
+      "question": "What is the main drawback of the supervisor multi-agent architecture?",
+      "answerable": true,
+      "answer": "The main drawback of the supervisor multi-agent architecture is that the supervisor is a bottleneck and a single point of failure; every hop adds an LLM call.",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.08,
+      "trace": null
+    },
+    {
+      "question": "What is a handoff between agents and what risk does it introduce?",
+      "answerable": true,
+      "answer": "A handoff between agents refers to the process where one agent passes control directly to another agent based on what is needed, effectively \"handing off\" the conversation. This active agent can change over time as the conversation progresses. The risk introduced by this handoff process is that it can make it harder to see the global plan, and there is a risk of agents bouncing control back and forth.",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.9,
+      "trace": null
+    },
+    {
+      "question": "If each of 5 sequential steps is 95% reliable, what is the overall reliability?",
+      "answerable": true,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": false,
+      "answer_hit": false,
+      "refused": null,
+      "seconds": 0.82,
+      "trace": null
+    },
+    {
+      "question": "What problem does the Model Context Protocol (MCP) solve?",
+      "answerable": true,
+      "answer": "The Model Context Protocol (MCP) solves the problem of connecting LLM applications to tools and data sources through a standard client-server interface, allowing one tool server to be reused by many applications.",
+      "sources": [
+        "agent_orchestration.txt",
+        "agentic_system_design.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.52,
+      "trace": null
+    },
+    {
+      "question": "When would you use the evaluator-optimizer pattern?",
+      "answerable": true,
+      "answer": "You would use the evaluator-optimizer pattern when there are clear evaluation criteria and iteration measurably improves the result.",
+      "sources": [
+        "agent_orchestration.txt",
+        "agentic_system_design.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.66,
+      "trace": null
+    },
+    {
+      "question": "What should a good task delegation to a worker agent include?",
+      "answerable": true,
+      "answer": "A good task delegation to a worker agent should include a clear task description, relevant inputs, expected output format, and constraints.",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.07,
+      "trace": null
+    },
+    {
+      "question": "What is the lethal trifecta for agents?",
+      "answerable": true,
+      "answer": "The \"lethal trifecta\" for agents consists of (1) access to private data, (2) exposure to untrusted content, and (3) the ability to communicate externally. To reduce the risk, it is advised to remove at least one of these three elements where possible.",
+      "sources": [
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.24,
+      "trace": null
+    },
+    {
+      "question": "What are the three types of long-term memory for agents?",
+      "answerable": true,
+      "answer": "The three types of long-term memory for agents are:\n\n1. Semantic memory: facts (e.g. \"the student is taking Calculus I\").\n2. Episodic memory: past interactions and outcomes (e.g. \"last session the student struggled with derivatives\").\n3. Procedural memory: learned instructions or skills (e.g. preferred answer format).",
+      "sources": [
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.67,
+      "trace": null
+    },
+    {
+      "question": "What is ReAct?",
+      "answerable": true,
+      "answer": "ReAct (Reason + Act) is a model that alternates between reasoning about what to do and taking an action, using each observation to decide the next step. It is flexible and is the default for most tool-using agents.",
+      "sources": [
+        "agentic_system_design.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.25,
+      "trace": null
+    },
+    {
+      "question": "What is indirect prompt injection?",
+      "answerable": true,
+      "answer": "Indirect prompt injection is especially dangerous for agents because they read external content and can take actions based on untrusted content (such as web pages, emails, documents, or tool results) that may contain instructions attempting to hijack the agent.",
+      "sources": [
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.33,
+      "trace": null
+    },
+    {
+      "question": "Why should agent tasks be evaluated over several runs?",
+      "answerable": true,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": false,
+      "answer_hit": false,
+      "refused": null,
+      "seconds": 0.76,
+      "trace": null
+    },
+    {
+      "question": "What does least privilege mean for an agent?",
+      "answerable": true,
+      "answer": "Least privilege means giving the agent only the tools and permissions it needs for the task. This includes having read-only access by default, using scoped credentials, and creating separate accounts for agents. Additionally, it involves sandboxing code execution and file access, as well as restricting network access.",
+      "sources": [
+        "agentic_system_design.txt",
+        "agent_orchestration.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": true,
+      "answer_hit": true,
+      "refused": null,
+      "seconds": 1.16,
+      "trace": null
+    },
+    {
+      "question": "How do you estimate the cost of an agent task?",
+      "answerable": true,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "agentic_system_design.txt",
+        "agentic_system_design.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": false,
+      "answer_hit": false,
+      "refused": null,
+      "seconds": 0.83,
+      "trace": null
+    },
+    {
+      "question": "What is the capital of France?",
+      "answerable": false,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "agent_orchestration.txt",
+        "agentic_system_design.txt",
+        "agent_orchestration.txt"
+      ],
+      "retrieval_hit": null,
+      "answer_hit": null,
+      "refused": true,
+      "seconds": 0.82,
+      "trace": null
+    },
+    {
+      "question": "What is the boiling point of water at sea level?",
+      "answerable": false,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": null,
+      "answer_hit": null,
+      "refused": true,
+      "seconds": 0.75,
+      "trace": null
+    },
+    {
+      "question": "How do I configure Redis as the vector store for hybrid search?",
+      "answerable": false,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": null,
+      "answer_hit": null,
+      "refused": true,
+      "seconds": 0.91,
+      "trace": null
+    },
+    {
+      "question": "What does Cohere Rerank cost per thousand requests?",
+      "answerable": false,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": null,
+      "answer_hit": null,
+      "refused": true,
+      "seconds": 1.04,
+      "trace": null
+    },
+    {
+      "question": "Which BM25 k1 value gives the best results on Wikipedia?",
+      "answerable": false,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt",
+        "rag_hybrid_search_reranking.txt"
+      ],
+      "retrieval_hit": null,
+      "answer_hit": null,
+      "refused": true,
+      "seconds": 0.88,
+      "trace": null
+    },
+    {
+      "question": "How do I deploy a LangGraph agent to AWS Lambda?",
+      "answerable": false,
+      "answer": "I'm sorry, but I couldn't find information about that in your lecture notes.",
+      "sources": [
+        "agent_orchestration.txt",
+        "agent_orchestration.txt",
+        "agentic_system_design.txt"
+      ],
+      "retrieval_hit": null,
+      "answer_hit": null,
+      "refused": true,
+      "seconds": 0.83,
+      "trace": null
+    }
+  ]
+}
